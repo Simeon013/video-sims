@@ -21,7 +21,7 @@ def devine(n,r):
 def matiere(n,r):
     o=neuf('matiere',list(ARTICLE),r,999); image(o); a=[z for z in('press','ball','grid') if z!=E.get('derniere_action')]; act=r.choice(a); E['derniere_action']=act
     dur=r.choice([['ICE','SAND'],['JELLY' if act=='grid' else 'RUBBER','ICE'],['SAND','JELLY']]) # le caoutchouc ne passe pas la grille; mats=(dur+[r.choice(['HONEY','CLAY','BUTTER'])]); r.shuffle(mats)
-    return dict(objet=o,article=ARTICLE[o],matieres=mats,action=act,theme=r.choice(DUO),taille=.74 if act=='grid' else .84,duree=4.6 if act=='ball' else 5.2)
+    return dict(objet=o,article=ARTICLE[o],matieres=mats,action=act,theme=r.choice(DUO),taille=.74 if act=='grid' else .84,duree=dict(press=4.2,ball=4.2,grid=5.)[act])
 def course(n,r):
     c=E['coupe']; k=c['etape'] # 0-7 groupes, 8-9 demi-finales, 10 finale
     if k==0 and not c['groupes']:

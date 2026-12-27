@@ -6,6 +6,7 @@ Générateur de vidéos verticales (1080×1920, 30 i/s) : simulation physique en
 |---|---|
 | `devine_*` | Des billes tombent et dessinent peu à peu une image à deviner |
 | `course_*` | Course de 8 billes-drapeaux sur un circuit généré au hasard, les 2 premiers sont qualifiés |
+| `matiere_*` | Un même objet dans 3 matières, écrasé, bombardé ou passé à la grille |
 | `gelee` | Blocs de gelée qui s'emboîtent, puis reboucle |
 
 ## Utilisation
@@ -21,6 +22,19 @@ npm install
 ```
 
 La vidéo arrive dans `sorties/`. `./un.sh <nom>` reprend un rendu interrompu.
+
+## Tout automatique
+
+| Commande | Rôle |
+|---|---|
+| `./installer.sh` | Prépare une machine neuve |
+| `./jour.sh` | Choisit, fabrique et contrôle un épisode de chaque type |
+| `./jour.sh --publier` | Fait la même chose, puis programme l'envoi par Buffer |
+| `python3 publier.py --comptes` | Liste les comptes connectés à Buffer |
+
+- `etat.json` retient ce qui a déjà servi, l'avancement du championnat et les demandes des commentaires (`demandes`).
+- `banque.py` contient les sujets, les objets et les pays.
+- `comptes.json` associe chaque type à ses comptes. Il n'est pas envoyé sur GitHub.
 
 ## Ajouter un épisode
 
