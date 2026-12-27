@@ -235,5 +235,60 @@
    "#5b3df0"
   ],
   "taille": 0.74
+ },
+ "devine_0001": {
+  "nom": "basketball",
+  "titre": "GUESS THE OBJECT",
+  "fond": [
+   38,
+   176,
+   160
+  ],
+  "theme": {
+   "mur": "#5a2433",
+   "bande": "#ffd34d",
+   "encre": "#5a2433"
+  },
+  "seed": 101
+ },
+ "course_0001": {
+  "groupe": "GROUP E",
+  "pays": [
+   "ml",
+   "uy",
+   "tn",
+   "hr",
+   "ve",
+   "mg",
+   "ci",
+   "no"
+  ],
+  "q": 2,
+  "suite": "Next: Group F. Is your country in?",
+  "piste": 101,
+  "modules": 6,
+  "cible": 19,
+  "theme": [
+   "#ff7a9c",
+   "#ffb347",
+   "#5ec8f2",
+   "#9b7bff"
+  ]
+ },
+ "matiere_0001": {
+  "objet": "fries",
+  "article": "FRENCH FRIES",
+  "matieres": [
+   "JELLY",
+   "SAND",
+   "CLAY"
+  ],
+  "action": "ball",
+  "theme": [
+   "#22b07d",
+   "#ffcf3d"
+  ],
+  "taille": 0.84,
+  "duree": 3.6
  }
 }

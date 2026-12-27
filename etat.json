@@ -1,8 +1,8 @@
 {
  "numero": {
-  "devine": 0,
-  "course": 0,
-  "matiere": 0
+  "devine": 1,
+  "course": 1,
+  "matiere": 1
  },
  "vus": {
   "devine": [
@@ -10,13 +10,15 @@
    "pizza",
    "panda",
    "octopus",
-   "owl"
+   "owl",
+   "basketball"
   ],
   "matiere": [
    "teddy",
    "strawberry",
    "burger",
-   "duck"
+   "duck",
+   "fries"
   ]
  },
  "demandes": {
@@ -24,7 +26,11 @@
   "course": [],
   "matiere": []
  },
- "en_cours": {},
+ "en_cours": {
+  "devine": "devine_0001",
+  "course": "course_0001",
+  "matiere": "matiere_0001"
+ },
  "palmares": [],
  "coupe": {
   "numero": 1,
@@ -122,5 +128,7 @@
    "sn"
   ],
   "demi": []
- }
+ },
+ "derniere_cat": "OBJECT",
+ "derniere_action": "ball"
 }
