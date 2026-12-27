@@ -1,0 +1,7 @@
+node_modules/
+dist.js
+data/
+images/
+__pycache__/
+*.mp4
+*.log
