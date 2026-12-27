@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Usage : ./faire.sh gelee|animal|course
+# Fabrique un episode decrit dans episodes.json, de la simulation a la video : ./faire.sh devine_01
 set -euo pipefail
-cd "$(dirname "$0")"; n=$1; mkdir -p data images
-python3 "sim_$n.py"; python3 son.py "$n"
+cd "$(dirname "$0")"; n=$1; mkdir -p data images sorties
+case $n in devine*) s=sim_devine.py;; course*) s=sim_course.py;; gelee) s=sim_gelee.py;; *) echo "nom inconnu : $n"; exit 1;; esac
+python3 $s "$n"; python3 son.py "$n"
 npx esbuild videos.js --bundle --outfile=dist.js --log-level=error
-rm -rf "images/$n"; node rendre.mjs "$n" "images/$n"
-ffmpeg -y -loglevel error -framerate 30 -i "images/$n/%05d.jpg" -i "data/$n.wav" -c:v libx264 -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -shortest -movflags +faststart "$n.mp4"
+rm -rf "images/$n"; ./un.sh "$n"

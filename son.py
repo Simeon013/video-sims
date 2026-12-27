@@ -13,14 +13,14 @@ def clic(g): t=np.arange(int(.03*SR))/SR; return g.normal(size=len(t))*np.exp(-t
 def souffle(d,g): n=int(d*SR); x=np.convolve(g.normal(size=n),np.ones(24)/24,'same'); return x*np.sin(np.pi*np.arange(n)/n)**2*3
 GAM=[0,2,4,7,9]; deg=lambda i,b:b*2**((GAM[i%5]+12*(i//5))/12)
 def main(nom):
-    D=json.load(open(f'data/{nom}.json')); g=np.random.default_rng(2); n=int(D['duree']*SR); b=np.zeros((n+5*SR,2))
+    D=json.load(open(f'data/{nom}.json')); g=np.random.default_rng(2); ty=D.get('type',nom); n=int(D['duree']*SR); b=np.zeros((n+5*SR,2))
     def add(t,x,v=1.,p=0.):
         i=int(max(t,0)*SR); b[i:i+len(x),0]+=x*v*(1-max(p,0)*.7); b[i:i+len(x),1]+=x*v*(1+min(p,0)*.7)
-    if nom=='gelee':
+    if ty=='gelee':
         for t,im,x,c in D['ev']:
             v=min(im/16,1)*.9; p=(x-3)/3; add(t,blop(95+c*6+g.uniform(-8,8),.26),v,p); add(t+.01,squish(.2,g),v*.5,p); add(t,marimba(deg(c%10,330)),v*.13,p)
         add(D['fin'],souffle(1.1,g),.5); [add(D['fin']+i*.075,blop(330-i*17,.16),.35) for i in range(15)]
-    if nom=='animal':
+    if ty=='devine':
         tot=sum(D['tics']); cum=0; m=max(D['tics'])
         for f,z in enumerate(D['tics']):
             cum+=z
@@ -28,11 +28,11 @@ def main(nom):
             for _ in range(int(min(z/m*5,3)+g.random()*(z>0))):
                 k=int(9*cum/tot)+g.integers(0,4); add(f/30+g.uniform(0,.033),marimba(deg(k,392)),.11,g.uniform(-.9,.9)); add(f/30+g.uniform(0,.033),clic(g),.05,g.uniform(-.9,.9))
         [add(D['tf']+.95+i*.09,note(deg(k,392),1.3,4),.3) for i,k in enumerate((0,2,3,5))]; add(D['fin'],souffle(1.3,g),.7); [add(D['fin']+.1+i*.03,marimba(deg(14-i//3,392)),.12,g.uniform(-1,1)) for i in range(40)]
-    if nom=='course':
+    if ty=='course':
         for t,im,x,i,y in D['ev']:
             pr=min(im/9,1)**1.4; add(t,marimba(deg(i,294)),pr*.4,x/5); add(t,clic(g),pr*.3,x/5)
-        ta=D['t'][D['gag']]; [add(t0,note(587,.15,16),.28) for t0 in(.35,.85)]; add(1.6,note(1175,.5,7),.35); add(1.6,tamb(70),.8)
-        t=1.6; k=0
+        ta=D['t'][D['gag']]; [add(t0,note(587,.15,16),.28) for t0 in(.15,.65)]; add(D['tg'],note(1175,.5,7),.35); add(D['tg'],tamb(70),.8)
+        t=D['tg']; k=0
         while t<ta: # le rythme accelere jusqu'a l'arrivee
             pas=.25-.07*(t/ta); 
             if k%4==0: add(t,tamb(56),.5)

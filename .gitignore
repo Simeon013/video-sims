@@ -5,3 +5,4 @@ images/
 __pycache__/
 *.mp4
 *.log
+sorties/

@@ -1,0 +1,190 @@
+{
+ "devine_01": {
+  "nom": "fox",
+  "titre": "GUESS THE ANIMAL",
+  "fond": [
+   38,
+   176,
+   160
+  ],
+  "theme": {
+   "mur": "#2b2f5c",
+   "bande": "#ffd34d",
+   "encre": "#1c1f3a"
+  },
+  "seed": 4
+ },
+ "devine_02": {
+  "nom": "pizza",
+  "titre": "GUESS THE FOOD",
+  "fond": [
+   74,
+   120,
+   240
+  ],
+  "theme": {
+   "mur": "#4a2358",
+   "bande": "#ffd34d",
+   "encre": "#3a1846"
+  },
+  "seed": 11
+ },
+ "devine_03": {
+  "nom": "eiffel",
+  "titre": "GUESS THE PLACE",
+  "fond": [
+   0,
+   0,
+   0
+  ],
+  "theme": {
+   "mur": "#123f52",
+   "bande": "#ffd34d",
+   "encre": "#0c2c3a"
+  },
+  "seed": 23
+ },
+ "devine_long_1": {
+  "nom": "panda",
+  "titre": "ROUND 1 / 3",
+  "fond": [
+   255,
+   150,
+   80
+  ],
+  "theme": {
+   "mur": "#2b2f5c",
+   "bande": "#ffd34d",
+   "encre": "#1c1f3a"
+  },
+  "seed": 31,
+  "TF": 17.2,
+  "question": "DID YOU GET IT?"
+ },
+ "devine_long_2": {
+  "nom": "octopus",
+  "titre": "ROUND 2 / 3",
+  "fond": [
+   60,
+   190,
+   235
+  ],
+  "theme": {
+   "mur": "#4a2358",
+   "bande": "#ffd34d",
+   "encre": "#3a1846"
+  },
+  "seed": 32,
+  "TF": 17.2,
+  "question": "DID YOU GET IT?"
+ },
+ "devine_long_3": {
+  "nom": "owl",
+  "titre": "ROUND 3 / 3",
+  "fond": [
+   120,
+   96,
+   235
+  ],
+  "theme": {
+   "mur": "#123f52",
+   "bande": "#ffd34d",
+   "encre": "#0c2c3a"
+  },
+  "seed": 33,
+  "TF": 17.2,
+  "question": "YOUR SCORE / 3 ?"
+ },
+ "course_01": {
+  "groupe": "A",
+  "pays": [
+   "br",
+   "us",
+   "in",
+   "jp",
+   "ng",
+   "fr",
+   "de",
+   "ar"
+  ],
+  "suivant": "B",
+  "piste": 1,
+  "modules": 6,
+  "cible": 19,
+  "theme": [
+   "#25cbd8",
+   "#7a6cf0",
+   "#ff8f6b",
+   "#3fc97f"
+  ]
+ },
+ "course_02": {
+  "groupe": "B",
+  "pays": [
+   "gb",
+   "mx",
+   "id",
+   "kr",
+   "eg",
+   "it",
+   "ca",
+   "za"
+  ],
+  "suivant": "C",
+  "piste": 2,
+  "modules": 6,
+  "cible": 19,
+  "theme": [
+   "#ff7a9c",
+   "#ffb347",
+   "#5ec8f2",
+   "#9b7bff"
+  ]
+ },
+ "course_03": {
+  "groupe": "C",
+  "pays": [
+   "es",
+   "ph",
+   "tr",
+   "se",
+   "ma",
+   "nl",
+   "co",
+   "au"
+  ],
+  "suivant": "D",
+  "piste": 3,
+  "modules": 6,
+  "cible": 19,
+  "theme": [
+   "#45d0a0",
+   "#4d8df5",
+   "#ffd05a",
+   "#f77f7f"
+  ]
+ },
+ "course_long": {
+  "groupe": "D",
+  "pays": [
+   "pt",
+   "pk",
+   "vn",
+   "ke",
+   "pl",
+   "cl",
+   "th",
+   "sn"
+  ],
+  "suivant": "E",
+  "piste": 4,
+  "modules": 24,
+  "cible": 64,
+  "theme": [
+   "#7a6cf0",
+   "#25cbd8",
+   "#ff8f6b",
+   "#3fc97f"
+  ]
+ }
+}

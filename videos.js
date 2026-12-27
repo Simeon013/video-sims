@@ -25,45 +25,42 @@ V.gelee=(D,B)=>{
     const t=f/30,o=L((t-D.fin+.05)/.18)*(1-L((t-D.duree+.4)/.36)); fg.rotation.z=-o*1.45; fg.position.set(1.5-1.45*o,-.22-1.4*o,0); fd.rotation.z=o*1.45; fd.position.set(4.5+1.45*o,-.22-1.4*o,0);
     r.render(s,c); x.drawImage(r.domElement,0,0)}
 };
-V.animal=(D,B)=>{
-  const {r,s,c,l}=base({fond:0x1c1f3a,fov:24,ombre:13,env:.4,lum:2.6}); c.position.set(5,8.4,57.5); c.lookAt(5,7.7,0); l.position.set(0,20,27); l.target.position.set(5,8,0);
-  const mur=new THREE.Mesh(new THREE.PlaneGeometry(90,90),P({color:0x2b2f5c,roughness:.8})); mur.position.set(5,6,-.45); mur.receiveShadow=true; s.add(mur);
+V.devine=(D,B)=>{
+  const {r,s,c,l}=base({fond:D.theme.mur,fov:24,ombre:13,env:.4,lum:2.6}); c.position.set(5,8.4,57.5); c.lookAt(5,7.7,0); l.position.set(0,20,27); l.target.position.set(5,8,0);
+  const mur=new THREE.Mesh(new THREE.PlaneGeometry(90,90),P({color:D.theme.mur,roughness:.8})); mur.position.set(5,6,-.45); mur.receiveShadow=true; s.add(mur);
   const bl=P({color:0xf4f1ff,roughness:.3,clearcoat:.7}); const box=(w,h,X,Y)=>{const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,1,3,.12),bl); m.position.set(X,Y,0); m.castShadow=m.receiveShadow=true; s.add(m); return m}; box(.3,18.4,-.17,8.6); box(.3,18.4,10.17,8.6); const fg=box(5.1,.3,2.5,-.17),fd=box(5.1,.3,7.5,-.17);
   const pg=new THREE.InstancedMesh(new THREE.CylinderGeometry(D.rp,D.rp,.8,18).rotateX(Math.PI/2),P({color:0xffd34d,roughness:.25,metalness:.3}),D.peg.length); pg.castShadow=true; const M=new THREE.Matrix4(); D.peg.forEach((p,i)=>pg.setMatrixAt(i,M.setPosition(p[0],p[1],0))); s.add(pg);
   const b=new THREE.InstancedMesh(new THREE.SphereGeometry(D.R*1.03,14,10),P({roughness:.28,clearcoat:.8}),D.nb); b.castShadow=b.receiveShadow=true; b.frustumCulled=false; const C=new THREE.Color(); D.col.forEach((k,i)=>b.setColorAt(i,C.setRGB(k[0]/255,k[1]/255,k[2]/255,THREE.SRGBColorSpace))); s.add(b);
   return f=>{const t=f/30,o=f*D.nb*2; let n=0; for(let i=0;i<D.nb;i++){const X=B[o+2*i],Y=B[o+2*i+1]; if(Y>-50)n++; b.setMatrixAt(i,M.setPosition(X,Y,0))} b.instanceMatrix.needsUpdate=true;
     const q=L((t-D.fin+.05)/.18)*(1-L((t-D.duree+.4)/.36)); fg.rotation.z=-q*1.45; fg.position.set(2.5-2.45*q,-.17-2.4*q,0); fd.rotation.z=q*1.45; fd.position.set(7.5+2.45*q,-.17-2.4*q,0);
-    r.render(s,c); x.drawImage(r.domElement,0,0); const pc=Math.floor(100*n/D.nb); x.fillStyle='#ffd34d';x.beginPath();x.roundRect(40,90,1000,262,46);x.fill();const qf=t>D.tf+.9;txt(qf?'WHAT WAS YOUR % ?':'GUESS THE ANIMAL',540,168,84,'#1c1f3a',0);txt((t<D.fin?pc:0)+'%',540,280,118,'#e5243b',0)}
+    r.render(s,c); x.drawImage(r.domElement,0,0); const pc=Math.floor(100*n/D.nb); x.fillStyle=D.theme.bande;x.beginPath();x.roundRect(40,90,1000,262,46);x.fill();const qf=t>D.tf+.9;txt(qf?D.question:D.titre,540,168,84,D.theme.encre,0);txt((t<D.fin?pc:100)+'%',540,280,118,'#e5243b',0)}
 };
-const DR={FR:['v','#1f3fa8','#fff','#e5283a'],AR:['h','#6cb8ee','#fff','#6cb8ee'],NG:['v','#0a8a4b','#fff','#0a8a4b'],DE:['h','#161616','#dc1f1f','#ffcf1c'],IN:['h','#ff9a33','#fff','#128a1c']};
-function drap(p,T=256){const c=document.createElement('canvas');c.width=c.height=T;const g=c.getContext('2d'),e=T/3;g.fillStyle='#fff';g.fillRect(0,0,T,T);
-  if(DR[p]){const[a,...k]=DR[p];k.forEach((z,i)=>{g.fillStyle=z;a=='v'?g.fillRect(i*e,0,e+1,T):g.fillRect(0,i*e,T,e+1)});if(p=='IN'){g.strokeStyle='#0a3a9a';g.lineWidth=5;g.beginPath();g.arc(T/2,T/2,33,0,7);g.stroke();g.lineWidth=2;for(let i=0;i<24;i++){g.beginPath();g.moveTo(T/2,T/2);g.lineTo(T/2+33*Math.cos(i*Math.PI/12),T/2+33*Math.sin(i*Math.PI/12));g.stroke()}}}
-  if(p=='AR'){g.fillStyle='#f7b322';g.beginPath();g.arc(T/2,T/2,27,0,7);g.fill()}
-  if(p=='JP'){g.fillStyle='#d4102f';g.beginPath();g.arc(T/2,T/2,62,0,7);g.fill()}
-  if(p=='BR'){g.fillStyle='#0a9c3c';g.fillRect(0,0,T,T);g.fillStyle='#ffdf1c';g.beginPath();g.moveTo(T/2,34);g.lineTo(T-22,T/2);g.lineTo(T/2,T-34);g.lineTo(22,T/2);g.fill();g.fillStyle='#12308a';g.beginPath();g.arc(T/2,T/2,46,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=8;g.beginPath();g.arc(T/2-14,T/2+68,76,-2.0,-.86);g.stroke()}
-  if(p=='US'){for(let i=0;i<13;i++){g.fillStyle=i%2?'#fff':'#c4203a';g.fillRect(0,i*T/13,T,T/13+1)}g.fillStyle='#2b3a78';g.fillRect(0,0,T*.55,T*7/13);g.fillStyle='#fff';for(let i=0;i<5;i++)for(let j=0;j<5;j++){g.beginPath();g.arc(16+i*28,14+j*27,6,0,7);g.fill()}}
-  return c}
-V.course=(D,B)=>{
-  const {r,s,c,l}=base({fond:0x12b5c9,fov:29.6,ombre:14,env:.4,lum:2.6}); const n=8,PY=D.pays;
-  const mur=new THREE.Mesh(new THREE.PlaneGeometry(60,160),P({color:0x1cc0cf,roughness:.85})); mur.position.set(0,D.arr/2,-.75); mur.receiveShadow=true; s.add(mur);
-  const zo=[0x25cbd8,0x7a6cf0,0xff8f6b,0x3fc97f]; for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(10.4,10),P({color:zo[i%4],roughness:.85})); b.position.set(0,5-i*10,-.72); b.receiveShadow=true; s.add(b)}
+const NOMS={br:'BRAZIL',us:'USA',in:'INDIA',jp:'JAPAN',ng:'NIGERIA',fr:'FRANCE',de:'GERMANY',ar:'ARGENTINA',gb:'UK',mx:'MEXICO',id:'INDONESIA',kr:'KOREA',eg:'EGYPT',it:'ITALY',ca:'CANADA',za:'SOUTH AFRICA',es:'SPAIN',ph:'PHILIPPINES',tr:'TÜRKİYE',se:'SWEDEN',ma:'MOROCCO',nl:'NETHERLANDS',co:'COLOMBIA',au:'AUSTRALIA',pt:'PORTUGAL',pk:'PAKISTAN',vn:'VIETNAM',ke:'KENYA',pl:'POLAND',cl:'CHILE',th:'THAILAND',sn:'SENEGAL'};
+async function drapeau(p){const i=new Image();i.src='/node_modules/flag-icons/flags/1x1/'+p+'.svg';await i.decode();const c=document.createElement('canvas');c.width=c.height=512;c.getContext('2d').drawImage(i,0,0,512,512);return c}
+function tmax(s,X,Y,t,l,c,ct,a){x.font=`900 ${t}px Inter`;const w=x.measureText(s).width;txt(s,X,Y,w>l?t*l/w:t,c,ct,a)}
+function rond(im,X,Y,q,b,c){x.save();x.beginPath();x.arc(X,Y,q+b,0,7);x.fillStyle=c;x.fill();x.beginPath();x.arc(X,Y,q,0,7);x.clip();x.drawImage(im,X-q,Y-q,2*q,2*q);x.restore()}
+V.course=async(D,B)=>{
+  const {r,s,c,l}=base({fond:D.theme[0],fov:29.6,ombre:14,env:.4,lum:2.6}); const n=8,PY=D.pays;
+  const mur=new THREE.Mesh(new THREE.PlaneGeometry(60,400),P({color:D.theme[0],roughness:.85})); mur.position.set(0,D.arr/2,-.75); mur.receiveShadow=true; s.add(mur);
+  const zo=D.theme; for(let i=0;i<4-D.arr/10;i++){const b=new THREE.Mesh(new THREE.PlaneGeometry(10.4,10),P({color:zo[i%4],roughness:.85})); b.position.set(0,5-i*10,-.72); b.receiveShadow=true; s.add(b)}
   const add=(g,m,X,Y,a=0)=>{const o=new THREE.Mesh(g,m); o.position.set(X,Y,0); o.rotation.z=a; o.castShadow=o.receiveShadow=true; s.add(o); return o}; const bl=P({color:0xffffff,roughness:.3,clearcoat:.7}),jau=P({color:0xffcf33,roughness:.25,clearcoat:.8}),ros=P({color:0xff3f77,roughness:.2,clearcoat:1,emissive:0xff2060,emissiveIntensity:.25});
-  add(new RoundedBoxGeometry(.4,160,1.5,2,.1),bl,-5.2,D.arr/2);add(new RoundedBoxGeometry(.4,160,1.5,2,.1),bl,5.2,D.arr/2);
+  add(new RoundedBoxGeometry(.4,400,1.5,2,.1),bl,-5.2,D.arr/2);add(new RoundedBoxGeometry(.4,400,1.5,2,.1),bl,5.2,D.arr/2);
   D.seg.forEach(([a,b,e,g])=>add(new RoundedBoxGeometry(Math.hypot(e-a,g-b)+.26,.26,1.3,3,.12),bl,(a+e)/2,(b+g)/2,Math.atan2(g-b,e-a)));
   D.plo.forEach(([a,b,R,e])=>add(new THREE.CylinderGeometry(R,R,1.2,28).rotateX(Math.PI/2),e>1?ros:jau,a,b));
   const mo=D.mou.map(([a,b,Lg,w,ph])=>{const g=new THREE.Group(); for(const z of[0,Math.PI/2]){const o=new THREE.Mesh(new RoundedBoxGeometry(2*Lg+.3,.3,1.2,3,.14),jau);o.rotation.z=z;o.castShadow=o.receiveShadow=true;g.add(o)} g.position.set(a,b,0);s.add(g);return[g,w,ph]});
   const gc=document.createElement('canvas');gc.width=1000;gc.height=100;{const g=gc.getContext('2d');for(let i=0;i<20;i++)for(let j=0;j<2;j++){g.fillStyle=(i+j)%2?'#111':'#fff';g.fillRect(i*50,j*50,50,50)}} const ft=new THREE.CanvasTexture(gc);ft.colorSpace=THREE.SRGBColorSpace; const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,1),P({map:ft,roughness:.6}));fl.position.set(0,D.arr,-.7);fl.receiveShadow=true;s.add(fl);
   add(new RoundedBoxGeometry(10.4,.5,1.5,3,.15),bl,0,D.arr-5.25); const por=add(new RoundedBoxGeometry(10,.24,1.3,3,.1),ros,0,-1.72);
-  const dr=PY.map(p=>drap(p)); const bi=PY.map((p,i)=>{const g=new THREE.SphereGeometry(D.R,40,28),q=g.attributes.position,u=g.attributes.uv;for(let k=0;k<q.count;k++)u.setXY(k,.5+q.getX(k)/D.R*.5,.5+q.getY(k)/D.R*.5);const t=new THREE.CanvasTexture(dr[i]);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return add(g,P({map:t,roughness:.16,clearcoat:1}),0,0)});
-  const cam=[];let y=-4.5;for(let f=0;f<D.n;f++){const Y=[...Array(n)].map((_,i)=>B[(f*n+i)*3+1]).sort((a,b)=>a-b);const v=Math.max(D.arr+2,Math.min(-4.5,Y[0]*.75+Y[3]*.25-.3));y+=(v-y)*.13;cam.push(y)}
+  const dr=await Promise.all(PY.map(drapeau)); const bi=PY.map((p,i)=>{const g=new THREE.SphereGeometry(D.R,40,28),q=g.attributes.position,u=g.attributes.uv;for(let k=0;k<q.count;k++)u.setXY(k,.5+q.getX(k)/D.R*.5,.5+q.getY(k)/D.R*.5);const t=new THREE.CanvasTexture(dr[i]);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return add(g,P({map:t,roughness:.16,clearcoat:1}),0,0)});
+  const cam=[];let y=-.6;for(let f=0;f<D.n;f++){const Y=[...Array(n)].map((_,i)=>B[(f*n+i)*3+1]).sort((a,b)=>a-b);const v=Math.max(D.arr+2,Math.min(-.6,Y[0]*.75+Y[3]*.25-.3));y+=(v-y)*.13;cam.push(y)}
   const ord=[...Array(n)].map((_,i)=>i),ya=ord.map(i=>i);
   const range=f=>[...Array(n)].map((_,i)=>i).sort((a,b)=>{const ta=D.t[a]>=0&&D.t[a]<=f/30?D.t[a]-999:B[(f*n+a)*3+1],tb=D.t[b]>=0&&D.t[b]<=f/30?D.t[b]-999:B[(f*n+b)*3+1];return ta-tb});
   return f=>{const t=f/30; for(let i=0;i<n;i++){const o=(f*n+i)*3;bi[i].position.set(B[o],B[o+1],0);bi[i].rotation.z=B[o+2]} mo.forEach(([g,w,p])=>g.rotation.z=p+w*t); por.position.x=-11*L((t-D.tg)/.25);
     const Y=cam[f]; c.position.set(0,Y-2,37); c.lookAt(0,Y,0); l.position.set(-5,Y+9,22); l.target.position.set(0,Y,0); r.render(s,c); x.drawImage(r.domElement,0,0);
     // classement : places glissantes (moyenne sur 8 images)
-    const pl=Array(n).fill(0);for(let k=0;k<8;k++)range(Math.max(0,f-k)).forEach((i,j)=>pl[i]+=j/8); const a=L((t-1.3)/.4)*(1-L((t-D.t[D.gag]-.5)/.3));
-    if(a>0){x.save();x.globalAlpha=a;x.fillStyle='rgba(12,10,40,.72)';x.beginPath();x.roundRect(90,128,900,104,52);x.fill();for(let i=0;i<n;i++){const X=150+pl[i]*111.5,q=pl[i]<.5?45:35;x.save();x.beginPath();x.arc(X,180,q,0,7);x.closePath();x.fillStyle='#fff';x.fill();x.clip();x.drawImage(dr[i],X-q+3,180-q+3,2*q-6,2*q-6);x.restore();if(pl[i]<.5){x.strokeStyle='#ffd21c';x.lineWidth=7;x.beginPath();x.arc(X,180,q,0,7);x.stroke()}}x.restore()}
-    if(t<2.1){const b=1-L((t-1.7)/.35);txt('PICK YOUR COUNTRY',540,250,84,'#ffd21c',16,b)}
-    const e=L((t-D.t[D.gag]-.45)/.35);if(e>0){const N={BR:'BRAZIL',US:'USA',IN:'INDIA',JP:'JAPAN',NG:'NIGERIA',FR:'FRANCE',DE:'GERMANY',AR:'ARGENTINA'}[PY[D.gag]];x.save();x.globalAlpha=e;const q=150;x.beginPath();x.arc(540,400,q+12,0,7);x.fillStyle='#ffd21c';x.fill();x.beginPath();x.arc(540,400,q,0,7);x.clip();x.drawImage(dr[D.gag],540-q,400-q,2*q,2*q);x.restore();txt(N+' WINS!',540,650,N.length>7?96:N.length>5?112:132,'#ffd21c',18,e);txt('Which country next?',540,770,68,'#fff',14,L((t-D.t[D.gag]-1)/.3))}}
+    const pl=Array(n).fill(0);for(let k=0;k<8;k++)range(Math.max(0,f-k)).forEach((i,j)=>pl[i]+=j/8); const a=L((t-1.5)/.4)*(1-L((t-D.t[D.sec]-.3)/.3));
+    if(a>0){x.save();x.globalAlpha=a;x.fillStyle='rgba(12,10,40,.72)';x.beginPath();x.roundRect(90,128,900,104,52);x.fill();for(let i=0;i<n;i++){const X=150+pl[i]*111.5,q=pl[i]<.5?45:35;x.save();x.beginPath();x.arc(X,180,q,0,7);x.closePath();x.fillStyle='#fff';x.fill();x.clip();x.drawImage(dr[i],X-q+3,180-q+3,2*q-6,2*q-6);x.restore();if(pl[i]<1.5){x.strokeStyle=pl[i]<.5?'#ffd21c':'#e8ecff';x.lineWidth=7;x.beginPath();x.arc(X,180,q,0,7);x.stroke()}}x.restore()}
+    if(t<1.9){const b=1-L((t-1.5)/.35);txt('PICK YOUR COUNTRY',540,190,84,'#ffd21c',16,b);txt('GROUP '+D.groupe+'  ·  TOP 2 QUALIFY',540,280,50,'#fff',12,b)}
+    const e=L((t-D.t[D.sec]-.35)/.3);if(e>0){x.save();x.globalAlpha=e;x.fillStyle='rgba(12,10,40,.8)';x.beginPath();x.roundRect(70,190,940,720,60);x.fill();rond(dr[D.gag],320,410,135,12,'#ffd21c');rond(dr[D.sec],760,410,135,12,'#e8ecff');x.restore();
+      txt('1',320,575,70,'#ffd21c',14,e);txt('2',760,575,70,'#e8ecff',14,e);tmax(NOMS[PY[D.gag]],320,655,62,400,'#ffd21c',0,e);tmax(NOMS[PY[D.sec]],760,655,62,400,'#fff',0,e);txt('QUALIFIED!',540,755,84,'#5dff9b',0,e);txt('Next: Group '+D.suivant+'. Is your country in?',540,850,42,'#fff',0,e)}}
 };
-window.lancer=async(n)=>{await document.fonts.load('900 80px Inter');const D=await(await fetch('/data/'+n+'.json')).json(),B=new Float32Array(await(await fetch('/data/'+n+'.bin')).arrayBuffer());const d=V[n](D,B);window.image=f=>{d(f);return cv.toDataURL('image/jpeg',.96)};return D.n};
+window.lancer=async(n)=>{await document.fonts.load('900 80px Inter');const D=await(await fetch('/data/'+n+'.json')).json(),B=new Float32Array(await(await fetch('/data/'+n+'.bin')).arrayBuffer());const d=await V[D.type||n](D,B);window.image=f=>{d(f);return cv.toDataURL('image/jpeg',.96)};return D.n};

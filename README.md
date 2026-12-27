@@ -2,11 +2,11 @@
 
 Générateur de vidéos verticales (1080×1920, 30 i/s) : simulation physique en Python, rendu 3D avec three.js, son synthétisé.
 
-| Nom | Contenu |
+| Type | Contenu |
 |---|---|
+| `devine_*` | Des billes tombent et dessinent peu à peu une image à deviner |
+| `course_*` | Course de 8 billes-drapeaux sur un circuit généré au hasard, les 2 premiers sont qualifiés |
 | `gelee` | Blocs de gelée qui s'emboîtent, puis reboucle |
-| `animal` | Des billes tombent et dessinent un animal |
-| `course` | Course de 8 billes-drapeaux |
 
 ## Utilisation
 
@@ -17,11 +17,18 @@ npm install
 ```
 
 ```bash
-./faire.sh animal
+./faire.sh devine_01
 ```
 
-## Varier les vidéos
+La vidéo arrive dans `sorties/`. `./un.sh <nom>` reprend un rendu interrompu.
 
-- `sim_gelee.py` : `main(seed=…)` change l'empilement.
-- `sim_animal.py` : la fonction `renard()` dessine l'image à révéler.
-- `sim_course.py` : `PAYS` et `piste()` ; les drapeaux et noms sont dans `videos.js`.
+## Ajouter un épisode
+
+Tout se décrit dans `episodes.json`.
+
+- **Devinette** : `nom` est un fichier PNG transparent de `sujets/` (ou `eiffel`, dessiné par le code), puis titre, couleurs, `seed`, et `TF` pour la durée.
+- **Course** : 8 `pays` (codes à 2 lettres, nom affiché dans `NOMS` de `videos.js`), numéro de `piste` (chaque numéro donne un autre circuit), `modules` pour la longueur, `cible` pour la durée visée en secondes. La course retenue parmi des centaines est la plus serrée ; le pays gagnant n'entre pas dans le choix.
+
+## Images
+
+`sujets/` vient de [Noto Emoji](https://github.com/googlefonts/noto-emoji) (Google, licence Apache 2.0). Les drapeaux viennent de [flag-icons](https://github.com/lipis/flag-icons) (MIT).
