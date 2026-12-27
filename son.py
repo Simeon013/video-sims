@@ -28,6 +28,25 @@ def main(nom):
             for _ in range(int(min(z/m*5,3)+g.random()*(z>0))):
                 k=int(9*cum/tot)+g.integers(0,4); add(f/30+g.uniform(0,.033),marimba(deg(k,392)),.11,g.uniform(-.9,.9)); add(f/30+g.uniform(0,.033),clic(g),.05,g.uniform(-.9,.9))
         [add(D['tf']+.95+i*.09,note(deg(k,392),1.3,4),.3) for i,k in enumerate((0,2,3,5))]; add(D['fin'],souffle(1.3,g),.7); [add(D['fin']+.1+i*.03,marimba(deg(14-i//3,392)),.12,g.uniform(-1,1)) for i in range(40)]
+    if ty=='matiere':
+        nf=D['nf']; fm=max(max(z) for z in D['force'])+1e-9
+        for k,m in enumerate(D['mat']):
+            t0=k*nf/30; F=np.array(D['force'][k])/fm; F=F/max(F.max(),1e-9); Y=np.array(D['outil'][k]); add(t0,note(deg(k*2,392),.6,7),.3); add(t0,souffle(.35,g),.35)
+            for f in range(1,nf):
+                a=F[f]; t=t0+f/30; mv=abs(Y[f]-Y[f-1])>.0004
+                if D['act']!=1 and mv and f%2==0: add(t,tamb(44,.12),.09) # moteur
+                if a<.02 or not (mv or D['act']==1): continue
+                a=a**.45
+                if m in('JELLY','RUBBER'):
+                    if f%4==0: add(t,blop(110+130*(f/nf)+g.uniform(-18,18),.2),.4*a); add(t,squish(.16,g),.35*a)
+                elif m in('HONEY','CLAY','BUTTER'):
+                    if f%5==0: add(t,squish(.3,g),.75*a); add(t,blop(80+g.uniform(0,50),.24),.3*a)
+                else:
+                    for _ in range(int(g.poisson(9*a))): add(t+g.uniform(0,.033),clic(g),g.uniform(.05,.3)*a*(1.6 if m=='ICE' else 1),g.uniform(-.8,.8))
+                    if m=='ICE' and g.random()<.35: add(t,marimba(g.uniform(1500,3200)),.14*a,g.uniform(-.8,.8))
+                    if m=='SAND': add(t,squish(.08,g),.3*a)
+            i=int(F.argmax()); add(t0+i/30,tamb(52,.5),.9 if D['act']==1 else .45)
+        [add(n/SR-1.5+i*.1,note(deg(z,392),1.2,4),.26) for i,z in enumerate((0,2,4))]
     if ty=='course':
         for t,im,x,i,y in D['ev']:
             pr=min(im/9,1)**1.4; add(t,marimba(deg(i,294)),pr*.4,x/5); add(t,clic(g),pr*.3,x/5)

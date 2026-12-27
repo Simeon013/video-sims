@@ -1,0 +1,126 @@
+{
+ "numero": {
+  "devine": 0,
+  "course": 0,
+  "matiere": 0
+ },
+ "vus": {
+  "devine": [
+   "fox",
+   "pizza",
+   "panda",
+   "octopus",
+   "owl"
+  ],
+  "matiere": [
+   "teddy",
+   "strawberry",
+   "burger",
+   "duck"
+  ]
+ },
+ "demandes": {
+  "devine": [],
+  "course": [],
+  "matiere": []
+ },
+ "en_cours": {},
+ "palmares": [],
+ "coupe": {
+  "numero": 1,
+  "etape": 4,
+  "groupes": [
+   [
+    "br",
+    "us",
+    "in",
+    "jp",
+    "ng",
+    "fr",
+    "de",
+    "ar"
+   ],
+   [
+    "gb",
+    "mx",
+    "id",
+    "kr",
+    "eg",
+    "it",
+    "ca",
+    "za"
+   ],
+   [
+    "es",
+    "ph",
+    "tr",
+    "se",
+    "ma",
+    "nl",
+    "co",
+    "au"
+   ],
+   [
+    "pt",
+    "pk",
+    "vn",
+    "ke",
+    "pl",
+    "cl",
+    "th",
+    "sn"
+   ],
+   [
+    "ml",
+    "uy",
+    "tn",
+    "hr",
+    "ve",
+    "mg",
+    "ci",
+    "no"
+   ],
+   [
+    "nz",
+    "jm",
+    "ug",
+    "is",
+    "kz",
+    "ua",
+    "bd",
+    "ie"
+   ],
+   [
+    "at",
+    "cm",
+    "cd",
+    "sa",
+    "hu",
+    "cu",
+    "np",
+    "gt"
+   ],
+   [
+    "fi",
+    "dz",
+    "do",
+    "dk",
+    "lk",
+    "gr",
+    "bj",
+    "iq"
+   ]
+  ],
+  "qualifies": [
+   "in",
+   "ng",
+   "mx",
+   "it",
+   "es",
+   "nl",
+   "pk",
+   "sn"
+  ],
+  "demi": []
+ }
+}

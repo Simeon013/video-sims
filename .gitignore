@@ -6,3 +6,5 @@ __pycache__/
 *.mp4
 *.log
 sorties/
+comptes.json
+publies.json

@@ -96,7 +96,7 @@
   "question": "YOUR SCORE / 3 ?"
  },
  "course_01": {
-  "groupe": "A",
+  "groupe": "GROUP A",
   "pays": [
    "br",
    "us",
@@ -107,7 +107,6 @@
    "de",
    "ar"
   ],
-  "suivant": "B",
   "piste": 1,
   "modules": 6,
   "cible": 19,
@@ -116,10 +115,12 @@
    "#7a6cf0",
    "#ff8f6b",
    "#3fc97f"
-  ]
+  ],
+  "q": 2,
+  "suite": "Next: Group B. Is your country in?"
  },
  "course_02": {
-  "groupe": "B",
+  "groupe": "GROUP B",
   "pays": [
    "gb",
    "mx",
@@ -130,7 +131,6 @@
    "ca",
    "za"
   ],
-  "suivant": "C",
   "piste": 2,
   "modules": 6,
   "cible": 19,
@@ -139,10 +139,12 @@
    "#ffb347",
    "#5ec8f2",
    "#9b7bff"
-  ]
+  ],
+  "q": 2,
+  "suite": "Next: Group C. Is your country in?"
  },
  "course_03": {
-  "groupe": "C",
+  "groupe": "GROUP C",
   "pays": [
    "es",
    "ph",
@@ -153,7 +155,6 @@
    "co",
    "au"
   ],
-  "suivant": "D",
   "piste": 3,
   "modules": 6,
   "cible": 19,
@@ -162,10 +163,12 @@
    "#4d8df5",
    "#ffd05a",
    "#f77f7f"
-  ]
+  ],
+  "q": 2,
+  "suite": "Next: Group D. Is your country in?"
  },
  "course_long": {
-  "groupe": "D",
+  "groupe": "GROUP D",
   "pays": [
    "pt",
    "pk",
@@ -176,7 +179,6 @@
    "th",
    "sn"
   ],
-  "suivant": "E",
   "piste": 4,
   "modules": 24,
   "cible": 64,
@@ -185,6 +187,52 @@
    "#25cbd8",
    "#ff8f6b",
    "#3fc97f"
+  ],
+  "q": 2,
+  "suite": "Next: Group E. Is your country in?"
+ },
+ "matiere_01": {
+  "objet": "teddy",
+  "article": "A TEDDY BEAR",
+  "matieres": [
+   "JELLY",
+   "CLAY",
+   "SAND"
+  ],
+  "action": "press",
+  "theme": [
+   "#6a4df5",
+   "#ff7a3d"
   ]
+ },
+ "matiere_02": {
+  "objet": "strawberry",
+  "article": "A STRAWBERRY",
+  "matieres": [
+   "ICE",
+   "HONEY",
+   "RUBBER"
+  ],
+  "action": "ball",
+  "theme": [
+   "#19a8c9",
+   "#ff5b8a"
+  ],
+  "duree": 4.6
+ },
+ "matiere_03": {
+  "objet": "burger",
+  "article": "A BURGER",
+  "matieres": [
+   "BUTTER",
+   "JELLY",
+   "SAND"
+  ],
+  "action": "grid",
+  "theme": [
+   "#ff9d2e",
+   "#5b3df0"
+  ],
+  "taille": 0.74
  }
 }

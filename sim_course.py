@@ -1,3 +1,4 @@
+from banque import PAYS
 import numpy as np, json, sys
 from numba import njit
 from multiprocessing import Pool
@@ -85,7 +86,7 @@ def note(s):
 if __name__=='__main__':
     nom=sys.argv[1]; note(0)
     with Pool(4) as po: L=po.map(note,range(200 if EP['modules']>10 else 800),chunksize=5)
-    g=[z for z in L if z[0]>-99]; b=max(L); o,arr,imps=essai(b[1]); cl=[int(i) for i in np.argsort(np.where(arr<0,99,arr))]; nf=int((np.sort(np.where(arr<0,99,arr))[1]+3.6)*FPS); o=o[:nf]
+    g=[z for z in L if z[0]>-99]; b=max(L); o,arr,imps=essai(b[1]); cl=[int(i) for i in np.argsort(np.where(arr<0,99,arr))]; Q=EP.get('q',2); fin=float(np.sort(np.where(arr<0,99,arr))[Q-1]); assert fin<90; nf=min(int((fin+3.6)*FPS),len(o)); o=o[:nf]
     print(nom,'longueur',round(-ARR),'valides',len(g),'/',len(L),'mediane',round(np.median([z[2] for z in g]),1),'| choisi',[round(float(z),1) for z in b],[EP['pays'][i] for i in cl[:2]],nf/FPS,'s',flush=True); o.tofile(f'data/{nom}.bin')
     ev=[(f/FPS,float(imps[f,i]),float(o[f,i,0]),i,float(o[f,i,1])) for f in range(1,nf) for i in range(8) if imps[f,i]>2.2 and imps[f-1,i]<2.2]
-    json.dump(dict(type='course',n=nf,R=R,X=X,seg=SEG.tolist(),plo=PLO.tolist(),mou=MOU.tolist(),arr=ARR,t=[float(z) for z in arr],pays=EP['pays'],gag=cl[0],sec=cl[1],tg=TG,ev=ev,duree=nf/FPS,groupe=EP['groupe'],suivant=EP['suivant'],theme=EP['theme']),open(f'data/{nom}.json','w'))
+    json.dump(dict(type='course',n=nf,R=R,X=X,seg=SEG.tolist(),plo=PLO.tolist(),mou=MOU.tolist(),arr=ARR,t=[float(z) for z in arr],pays=EP['pays'],gag=cl[0],cl=cl,q=Q,fin=fin,noms=[PAYS[z] for z in EP['pays']],tg=TG,ev=ev,duree=nf/FPS,groupe=EP['groupe'],suite=EP['suite'],theme=EP['theme']),open(f'data/{nom}.json','w'))
