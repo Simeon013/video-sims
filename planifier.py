@@ -44,7 +44,7 @@ def course(n,r):
     assert len(p)==8,'la course precedente n a pas de resultat'
     # trois formats a tour de role ; les demies a elimination, la finale en duels
     mode='duel' if k==10 else 'survie' if k>7 else ('course','survie','duel')[(k+c['numero'])%3]
-    return dict(mode=mode,groupe=titre,pays=p,q=q,suite=suite,piste=n+100,modules=14,cible=dict(course=48,survie=52,duel=0)[mode],theme=r.choice(PISTE))
+    return dict(mode=mode,groupe=titre,pays=p,q=q,suite=suite,piste=n+100,modules=20,cible=dict(course=45,survie=55,duel=0)[mode],theme=r.choice(PISTE))
 def resultat(nom):
     d=lire(f'data/{nom}.json'); c=E['coupe']; k=c['etape']; assert E['en_cours'].get('course')==nom,'deja enregistre'
     g=[d['pays'][i] for i in d['cl'][:d['q']]]

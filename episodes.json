@@ -14,8 +14,8 @@
   "q": 2,
   "suite": "Next: Group F. Is your country in?",
   "piste": 501,
-  "modules": 13,
-  "cible": 46,
+  "modules": 20,
+  "cible": 45,
   "theme": [
    "#ff7a9c",
    "#ffb347",
@@ -41,7 +41,7 @@
   "suite": "Next: Group F. Is your country in?",
   "piste": 502,
   "modules": 6,
-  "cible": 50,
+  "cible": 55,
   "theme": [
    "#ff7a9c",
    "#ffb347",
@@ -52,7 +52,7 @@
   "mode": "survie"
  },
  "course_t3": {
-  "groupe": "GROUP G",
+  "groupe": "GROUP E",
   "pays": [
    "ml",
    "uy",

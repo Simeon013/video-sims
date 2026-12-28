@@ -14,7 +14,7 @@ class T:
     def zone(s,a,b,c,d,ay,fr,g,w=0,ph=0): s.Z.append((a,b,c,d,ay,fr,g,w,ph))
     def croix(s,x,y,L,w,ph=0): s.seg(x-L,y,x+L,y,3,0,w,ph,col=1); s.seg(x,y-L,x,y+L,3,0,w,ph,col=1)
 def m_zig(t,y,r,c):
-    for _ in range(int(r.integers(2,4))): t.seg(-X*c,y,(-X+6.8)*c,y-1.55); c=-c; y-=2.8
+    for _ in range(2): t.seg(-X*c,y,(-X+6.6)*c,y-2.3); c=-c; y-=2.9
     return y-.4
 def m_plots(t,y,r,c):
     n=int(r.integers(3,5)); g=r.random()<.5
@@ -24,16 +24,16 @@ def m_plots(t,y,r,c):
 def m_duo(t,y,r,c): w=r.uniform(2.4,3.6); t.croix(-2.6,y-1.7,1.75,w*c); t.croix(2.6,y-1.7,1.75,-w*c,.7); return y-4.2
 def m_goulot(t,y,r,c): t.seg(-X,y,-1.1,y-2.6); t.seg(X,y,1.1,y-2.6); t.croix(0,y-4.9,1.6,3*c); return y-7.2
 def m_rebonds(t,y,r,c):
-    for a,b in((-3,0),(0,-.9),(3,0),(-1.5,-2.4),(1.5,-2.4),(-3.5,-3.6),(3.5,-3.6),(0,-4.3)): t.rond(a,y-.6+b,.55,1.2)
+    for a,b in((-3,0),(0,-.9),(3,0),(-1.5,-2.4),(1.5,-2.4),(-3.5,-3.6),(3.5,-3.6),(0,-4.3)): t.rond(a,y-.6+b,.5,1.)
     return y-5.9
 def m_roue(t,y,r,c): t.croix(0,y-2.7,2.5,2.4*c,.3); t.rond(-4.15,y-2.3,.4,1.15); t.rond(4.15,y-2.3,.4,1.15); return y-5.8
 def m_tapis(t,y,r,c):
     for _ in range(3): t.seg(-X*c,y-.6,2.9*c,y-.6,tapis=6.5*c,col=2); c=-c; y-=2.1
     return y-.6
 def m_trampo(t,y,r,c):
-    for a in(-3.4,0,3.4): t.seg(a-.9,y-2.2,a+.9,y-2.2+.35*c,e=1.25,col=3)
-    for a in(-1.7,1.7): t.seg(a-.8,y-4.4,a+.8,y-4.4-.3*c,e=1.2,col=3)
-    return y-5.4
+    for a in(-2.95,0,2.95): t.seg(a-.7,y-2.2,a+.7,y-2.2+.9*c,e=1.,col=3)
+    for a in(-1.7,1.7): t.seg(a-.7,y-4.9,a+.7,y-4.9-.9*c,e=1.,col=3)
+    return y-6.
 def m_navettes(t,y,r,c):
     for j in range(3): t.seg(-1.9,y-.8-j*2,1.9,y-.8-j*2+.25*c,1,2.9,1.7+.4*j,j*2.1,col=4); c=-c
     return y-6.4
@@ -59,20 +59,20 @@ def m_orbites(t,y,r,c):
         for j in range(5): t.rond(2.5*s,y-2.2,.36,.8,2,1.65,2.1*c*s,j*2*np.pi/5)
     return y-5.
 def m_bascules(t,y,r,c):
-    for j,(a,b) in enumerate(((-2.6,1),(2.6,1),(0,3.2))): t.seg(a-2,y-b,a+2,y-b,4,.6,2.4,j*2.,col=4)
+    for j,(a,b) in enumerate(((-2.5,1.2),(2.5,1.2),(0,3.4))): t.seg(a-1.5,y-b,a+1.5,y-b,4,1.,2.8,j*2.,col=4)
     return y-5.
 def m_flippers(t,y,r,c):
-    t.seg(-X,y,-2.7,y-1.5); t.seg(X,y,2.7,y-1.5); t.seg(-2.7,y-1.6,-.55,y-2.3,6,1.,9,0,e=.8,col=6); t.seg(2.7,y-1.6,.55,y-2.3,6,-1.,9,1.5,e=.8,col=6); t.rond(0,y-4,.6,1.2); return y-5.2
+    t.seg(-X,y,-3.1,y-1.4); t.seg(X,y,3.1,y-1.4); t.seg(-3.1,y-1.5,-1.25,y-2.6,6,.9,5,0,e=.7,col=6); t.seg(3.1,y-1.5,1.25,y-2.6,6,-.9,5,2.5,e=.7,col=6); t.rond(-2.2,y-4.2,.5,1.1); t.rond(2.2,y-4.2,.5,1.1); return y-5.2
 def m_couloirs(t,y,r,c):
     for a in(-2.5,0,2.5): t.seg(a,y-.6,a,y-5.2)
     for a,k in zip((-3.75,-1.25,1.25,3.75),r.permutation(4)):
-        if k==0: t.zone(a-1.2,y-5,a+1.2,y-.8,0,4.5,1)
+        if k==0: t.zone(a-1.2,y-5,a+1.2,y-.8,0,3.,1)
         if k==1: t.zone(a-1.2,y-5,a+1.2,y-.8,-24,0,2)
-        if k==2: [t.rond(a+(.55 if j%2 else -.55),y-1.6-j*1.2,.25,.9) for j in range(3)]
-        if k==3: t.croix(a,y-3,.95,4.5)
+        if k==2: [t.rond(a+(.8 if j%2 else -.8),y-1.6-j*1.4,.22,.6) for j in range(3)]
+        if k==3: t.croix(a,y-3,.72,4.5)
     return y-6.
 def m_presse(t,y,r,c):
-    for j in range(3): t.seg(-6.6,y-.9-j*1.9,-1.3,y-1.3-j*1.9,1,1.7,2.4,j*2.,col=6); t.seg(6.6,y-.9-j*1.9,1.3,y-1.3-j*1.9,1,-1.7,2.4,j*2.,col=6)
+    for j in range(3): t.seg(-6.6,y-.5-j*1.9,-1.6,y-1.5-j*1.9,1,1.5,2.4,j*2.,col=6); t.seg(6.6,y-.5-j*1.9,1.6,y-1.5-j*1.9,1,-1.5,2.4,j*2.,col=6)
     return y-6.2
 MODS=[m_zig,m_plots,m_duo,m_goulot,m_rebonds,m_roue,m_tapis,m_trampo,m_navettes,m_pendules,m_trappe,m_bonbons,m_vent,m_miel,m_portails,m_orbites,m_bascules,m_flippers,m_couloirs,m_presse]
 def piste(graine,parts):
@@ -188,7 +188,7 @@ def course(p,v,S,C,Z,P,lig,nf,garde,t0,gy0,survie,q0):
         if fin>0 and t0+f/FPS>fin+(3.6 if t0==0 else 1.5): return out[:f],imps[:f],el,cas,tel[:f],pas,ouv,ch,fin
     return out,imps,el,cas,tel,pas,ouv,ch,-1.
 EP=json.load(open('episodes.json'))[sys.argv[1]]; Q=EP.get('q',2); MODE=EP.get('mode','course')
-PARTS=dict(course=[EP.get('modules',13)],survie=[2 if Q<4 else 3]*(8-Q),duel=[2]*6+[4])[MODE]; S,C,Z,P,LIG,NOMS=piste(EP['piste'],PARTS)
+PARTS=dict(course=[EP.get('modules',20)],survie=[3]*(8-Q),duel=[2]*6+[4])[MODE]; S,C,Z,P,LIG,NOMS=piste(EP['piste'],PARTS)
 def depart(r,n,y): x=np.linspace(-3.9,3.9,n)[r.permutation(n)] if n>2 else np.array([-1.6,1.6])[r.permutation(2)]*r.uniform(.6,1.8); return np.stack([x,y+r.uniform(.6,3.2,n)],1),np.stack([r.uniform(-1,1,n),np.full(n,-2.)],1)
 def essai(s):
     r=np.random.default_rng(s); p,v=depart(r,8,0.); return course(p,v,S,C,Z,P,LIG,90*FPS,.45,0.,-1.6,MODE=='survie',Q)
@@ -199,7 +199,8 @@ def note(s):
     if MODE=='course':
         d=np.where(pas[0]<0,1e9,pas[0]); cl=np.argsort(d); n=int(fin*FPS); rg=lambda x:np.argsort(np.argsort(o[min(int(n*x),n-1),:,1]))
         rem=sum(max(rg(x)[cl[0]]-1,0)*w for x,w in((.45,.5),(.65,.9),(.8,1.4))); l=o[45:n:4,:,1].argmin(1); ch2=min((np.diff(l)!=0).sum(),25); y=np.sort(o[n,:,1]); serre=1/(1+max(y[Q]-y[Q-1],0))
-        return rem*.8+ch2*.12+serre*4-abs(fin-EP['cible'])*.3,s,fin,float(rg(.65)[cl[0]]+1)
+        m=o[45:n,:,1].min(1); lent=max(0,4.5-(m[:-90]-m[90:]).min()) # le premier ne doit jamais pietiner 3 s
+        return -lent*1.6+rem*.8+ch2*.12+serre*4-abs(fin-EP['cible'])*.3,s,fin,float(rg(.65)[cl[0]]+1)
     serre=0; ch2=0; deb=np.r_[TG,ouv[:-1]]; dur=ch-deb
     for e in range(len(LIG)):
         k=int(np.argmax((el>=0)&(np.abs(el+1-ouv[e])<.02))); ecart=o[min(int(ch[e]*FPS),len(o)-1),k,1]-LIG[e]; serre+=1/(1+max(ecart,0)*.8)
