@@ -1,8 +1,8 @@
 {
  "numero": {
-  "devine": 1,
-  "course": 1,
-  "matiere": 1
+  "devine": 0,
+  "course": 0,
+  "matiere": 0
  },
  "vus": {
   "devine": [
@@ -26,11 +26,7 @@
   "course": [],
   "matiere": []
  },
- "en_cours": {
-  "devine": "devine_0001",
-  "course": "course_0001",
-  "matiere": "matiere_0001"
- },
+ "en_cours": {},
  "palmares": [],
  "coupe": {
   "numero": 1,
@@ -128,7 +124,5 @@
    "sn"
   ],
   "demi": []
- },
- "derniere_cat": "OBJECT",
- "derniere_action": "ball"
+ }
 }

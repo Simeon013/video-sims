@@ -14,3 +14,6 @@ def image(nom):
     f=f'sujets/{nom}.png'
     if not os.path.exists(f):
         d=urllib.request.urlopen(f'https://raw.githubusercontent.com/googlefonts/noto-emoji/main/2D/png/512/emoji_u{CODE[nom]}.png',timeout=30).read(); open(f,'wb').write(d)
+
+# Reponse affichee quand le nom du dessin ne suffit pas
+NOMS=dict(icecream='ice cream',firetruck='fire truck',tennisball='tennis ball',lightbulb='light bulb',palmtree='palm tree',christmastree='christmas tree',liberty='statue of liberty',moai='easter island',hotdog='hot dog',fries='french fries',chili='chili pepper',teddy='teddy bear',eiffel='eiffel tower',gamepad='game controller',football='soccer ball',blowfish='puffer fish')

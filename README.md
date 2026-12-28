@@ -4,9 +4,9 @@ Générateur de vidéos verticales (1080×1920, 30 i/s) : simulation physique en
 
 | Type | Contenu |
 |---|---|
-| `devine_*` | Des billes tombent et dessinent peu à peu une image à deviner |
-| `course_*` | Course de 8 billes-drapeaux sur un circuit généré au hasard, les 2 premiers sont qualifiés |
-| `matiere_*` | Un même objet dans 3 matières, écrasé, bombardé ou passé à la grille |
+| `devine_*` | 5 images à deviner, de facile à impossible : billes qui tombent, cases retournées, image mélangée, zoom, sans couleurs |
+| `course_*` | 8 billes-drapeaux sur un circuit tiré au hasard parmi 20 familles d'obstacles. `mode` : `course` (remontées), `survie` (la dernière est éliminée à chaque étape), `duel` (1 contre 1, des quarts à la finale) |
+| `matiere_*` | 10 manches : 10 objets, 10 matières, 6 outils, part de l'objet qui survit et matière mystère à la fin |
 | `gelee` | Blocs de gelée qui s'emboîtent, puis reboucle |
 
 ## Utilisation
@@ -18,7 +18,7 @@ npm install
 ```
 
 ```bash
-./faire.sh devine_01
+./faire.sh devine_t1
 ```
 
 La vidéo arrive dans `sorties/`. `./un.sh <nom>` reprend un rendu interrompu.
@@ -40,8 +40,9 @@ La vidéo arrive dans `sorties/`. `./un.sh <nom>` reprend un rendu interrompu.
 
 Tout se décrit dans `episodes.json`.
 
-- **Devinette** : `nom` est un fichier PNG transparent de `sujets/` (ou `eiffel`, dessiné par le code), puis titre, couleurs, `seed`, et `TF` pour la durée.
-- **Course** : 8 `pays` (codes à 2 lettres, nom affiché dans `NOMS` de `videos.js`), numéro de `piste` (chaque numéro donne un autre circuit), `modules` pour la longueur, `cible` pour la durée visée en secondes. La course retenue parmi des centaines est la plus serrée ; le pays gagnant n'entre pas dans le choix.
+- **Devinette** : 5 `manches`, chacune `[dessin, révélation, couleur du fond, couleur du mur]`. Le dessin est un PNG transparent de `sujets/` ; révélations : `chute`, `retourne`, `melange`, `zoom`, `gris`.
+- **Course** : `mode`, 8 `pays` (codes à 2 lettres, noms dans `banque.py`), `q` qualifiés, numéro de `piste` (chaque numéro donne un autre circuit), `cible` pour la durée visée. La course retenue parmi 500 est la plus serrée ou la plus belle remontée ; le pays gagnant n'entre pas dans le choix.
+- **Matières** : 10 `manches`, chacune `[objet, nom affiché, matière, outil, fond, socle]`. Matières et outils : `MAT`, `SPECIAL` et `OUTIL` dans `sim_matiere.py`.
 
 ## Images
 

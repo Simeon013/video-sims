@@ -1,257 +1,5 @@
 {
- "devine_01": {
-  "nom": "fox",
-  "titre": "GUESS THE ANIMAL",
-  "fond": [
-   38,
-   176,
-   160
-  ],
-  "theme": {
-   "mur": "#2b2f5c",
-   "bande": "#ffd34d",
-   "encre": "#1c1f3a"
-  },
-  "seed": 4
- },
- "devine_02": {
-  "nom": "pizza",
-  "titre": "GUESS THE FOOD",
-  "fond": [
-   74,
-   120,
-   240
-  ],
-  "theme": {
-   "mur": "#4a2358",
-   "bande": "#ffd34d",
-   "encre": "#3a1846"
-  },
-  "seed": 11
- },
- "devine_03": {
-  "nom": "eiffel",
-  "titre": "GUESS THE PLACE",
-  "fond": [
-   0,
-   0,
-   0
-  ],
-  "theme": {
-   "mur": "#123f52",
-   "bande": "#ffd34d",
-   "encre": "#0c2c3a"
-  },
-  "seed": 23
- },
- "devine_long_1": {
-  "nom": "panda",
-  "titre": "ROUND 1 / 3",
-  "fond": [
-   255,
-   150,
-   80
-  ],
-  "theme": {
-   "mur": "#2b2f5c",
-   "bande": "#ffd34d",
-   "encre": "#1c1f3a"
-  },
-  "seed": 31,
-  "TF": 17.2,
-  "question": "DID YOU GET IT?"
- },
- "devine_long_2": {
-  "nom": "octopus",
-  "titre": "ROUND 2 / 3",
-  "fond": [
-   60,
-   190,
-   235
-  ],
-  "theme": {
-   "mur": "#4a2358",
-   "bande": "#ffd34d",
-   "encre": "#3a1846"
-  },
-  "seed": 32,
-  "TF": 17.2,
-  "question": "DID YOU GET IT?"
- },
- "devine_long_3": {
-  "nom": "owl",
-  "titre": "ROUND 3 / 3",
-  "fond": [
-   120,
-   96,
-   235
-  ],
-  "theme": {
-   "mur": "#123f52",
-   "bande": "#ffd34d",
-   "encre": "#0c2c3a"
-  },
-  "seed": 33,
-  "TF": 17.2,
-  "question": "YOUR SCORE / 3 ?"
- },
- "course_01": {
-  "groupe": "GROUP A",
-  "pays": [
-   "br",
-   "us",
-   "in",
-   "jp",
-   "ng",
-   "fr",
-   "de",
-   "ar"
-  ],
-  "piste": 1,
-  "modules": 6,
-  "cible": 19,
-  "theme": [
-   "#25cbd8",
-   "#7a6cf0",
-   "#ff8f6b",
-   "#3fc97f"
-  ],
-  "q": 2,
-  "suite": "Next: Group B. Is your country in?"
- },
- "course_02": {
-  "groupe": "GROUP B",
-  "pays": [
-   "gb",
-   "mx",
-   "id",
-   "kr",
-   "eg",
-   "it",
-   "ca",
-   "za"
-  ],
-  "piste": 2,
-  "modules": 6,
-  "cible": 19,
-  "theme": [
-   "#ff7a9c",
-   "#ffb347",
-   "#5ec8f2",
-   "#9b7bff"
-  ],
-  "q": 2,
-  "suite": "Next: Group C. Is your country in?"
- },
- "course_03": {
-  "groupe": "GROUP C",
-  "pays": [
-   "es",
-   "ph",
-   "tr",
-   "se",
-   "ma",
-   "nl",
-   "co",
-   "au"
-  ],
-  "piste": 3,
-  "modules": 6,
-  "cible": 19,
-  "theme": [
-   "#45d0a0",
-   "#4d8df5",
-   "#ffd05a",
-   "#f77f7f"
-  ],
-  "q": 2,
-  "suite": "Next: Group D. Is your country in?"
- },
- "course_long": {
-  "groupe": "GROUP D",
-  "pays": [
-   "pt",
-   "pk",
-   "vn",
-   "ke",
-   "pl",
-   "cl",
-   "th",
-   "sn"
-  ],
-  "piste": 4,
-  "modules": 24,
-  "cible": 64,
-  "theme": [
-   "#7a6cf0",
-   "#25cbd8",
-   "#ff8f6b",
-   "#3fc97f"
-  ],
-  "q": 2,
-  "suite": "Next: Group E. Is your country in?"
- },
- "matiere_01": {
-  "objet": "teddy",
-  "article": "A TEDDY BEAR",
-  "matieres": [
-   "JELLY",
-   "CLAY",
-   "SAND"
-  ],
-  "action": "press",
-  "theme": [
-   "#6a4df5",
-   "#ff7a3d"
-  ],
-  "duree": 4.2
- },
- "matiere_02": {
-  "objet": "strawberry",
-  "article": "A STRAWBERRY",
-  "matieres": [
-   "ICE",
-   "HONEY",
-   "RUBBER"
-  ],
-  "action": "ball",
-  "theme": [
-   "#19a8c9",
-   "#ff5b8a"
-  ],
-  "duree": 4.6
- },
- "matiere_03": {
-  "objet": "burger",
-  "article": "A BURGER",
-  "matieres": [
-   "BUTTER",
-   "JELLY",
-   "SAND"
-  ],
-  "action": "grid",
-  "theme": [
-   "#ff9d2e",
-   "#5b3df0"
-  ],
-  "taille": 0.74
- },
- "devine_0001": {
-  "nom": "basketball",
-  "titre": "GUESS THE OBJECT",
-  "fond": [
-   38,
-   176,
-   160
-  ],
-  "theme": {
-   "mur": "#5a2433",
-   "bande": "#ffd34d",
-   "encre": "#5a2433"
-  },
-  "seed": 101
- },
- "course_0001": {
+ "course_t1": {
   "groupe": "GROUP E",
   "pays": [
    "ml",
@@ -265,30 +13,208 @@
   ],
   "q": 2,
   "suite": "Next: Group F. Is your country in?",
-  "piste": 101,
-  "modules": 6,
-  "cible": 19,
+  "piste": 501,
+  "modules": 13,
+  "cible": 46,
   "theme": [
    "#ff7a9c",
    "#ffb347",
    "#5ec8f2",
    "#9b7bff"
+  ],
+  "parm": 2,
+  "mode": "course"
+ },
+ "course_t2": {
+  "groupe": "GROUP E",
+  "pays": [
+   "ml",
+   "uy",
+   "tn",
+   "hr",
+   "ve",
+   "mg",
+   "ci",
+   "no"
+  ],
+  "q": 2,
+  "suite": "Next: Group F. Is your country in?",
+  "piste": 502,
+  "modules": 6,
+  "cible": 50,
+  "theme": [
+   "#ff7a9c",
+   "#ffb347",
+   "#5ec8f2",
+   "#9b7bff"
+  ],
+  "parm": 2,
+  "mode": "survie"
+ },
+ "course_t3": {
+  "groupe": "GROUP G",
+  "pays": [
+   "ml",
+   "uy",
+   "tn",
+   "hr",
+   "ve",
+   "mg",
+   "ci",
+   "no"
+  ],
+  "q": 2,
+  "suite": "Next: Group F. Is your country in?",
+  "piste": 503,
+  "modules": 6,
+  "cible": 56,
+  "theme": [
+   "#ff7a9c",
+   "#ffb347",
+   "#5ec8f2",
+   "#9b7bff"
+  ],
+  "parm": 2,
+  "mode": "duel"
+ },
+ "matiere_t1": {
+  "manches": [
+   [
+    "burger",
+    "A BURGER",
+    "SAND",
+    "press",
+    "#6a4df5",
+    "#ff7a3d"
+   ],
+   [
+    "car",
+    "A CAR",
+    "JELLY",
+    "cannon",
+    "#19a8c9",
+    "#ff5b8a"
+   ],
+   [
+    "teddy",
+    "A TEDDY BEAR",
+    "CHOCOLATE",
+    "ball",
+    "#ff9d2e",
+    "#5b3df0"
+   ],
+   [
+    "pineapple",
+    "A PINEAPPLE",
+    "BUTTER",
+    "grid",
+    "#22b07d",
+    "#ffcf3d"
+   ],
+   [
+    "robot",
+    "A ROBOT",
+    "GLASS",
+    "cannon",
+    "#e8486b",
+    "#3dc8ff"
+   ],
+   [
+    "cake",
+    "A CAKE",
+    "LAVA",
+    "roller",
+    "#6a4df5",
+    "#ff7a3d"
+   ],
+   [
+    "football",
+    "A FOOTBALL",
+    "SLIME",
+    "mixer",
+    "#19a8c9",
+    "#ff5b8a"
+   ],
+   [
+    "castle",
+    "A CASTLE",
+    "SNOW",
+    "roller",
+    "#ff9d2e",
+    "#5b3df0"
+   ],
+   [
+    "strawberry",
+    "A STRAWBERRY",
+    "RUBBER",
+    "press",
+    "#22b07d",
+    "#ffcf3d"
+   ],
+   [
+    "trophy",
+    "A TROPHY",
+    "DIAMOND",
+    "press",
+    "#e8486b",
+    "#3dc8ff"
+   ]
   ]
  },
- "matiere_0001": {
-  "objet": "fries",
-  "article": "FRENCH FRIES",
-  "matieres": [
-   "JELLY",
-   "SAND",
-   "CLAY"
-  ],
-  "action": "ball",
-  "theme": [
-   "#22b07d",
-   "#ffcf3d"
-  ],
-  "taille": 0.84,
-  "duree": 3.6
+ "devine_t1": {
+  "titre": "x",
+  "seed": 7,
+  "manches": [
+   [
+    "pizza",
+    "chute",
+    [
+     74,
+     120,
+     240
+    ],
+    "#2b2f5c"
+   ],
+   [
+    "parrot",
+    "retourne",
+    [
+     250,
+     196,
+     60
+    ],
+    "#4a2358"
+   ],
+   [
+    "rocket",
+    "melange",
+    [
+     240,
+     96,
+     130
+    ],
+    "#123f52"
+   ],
+   [
+    "turtle",
+    "zoom",
+    [
+     255,
+     150,
+     80
+    ],
+    "#3b2a6b"
+   ],
+   [
+    "guitar",
+    "gris",
+    [
+     60,
+     190,
+     235
+    ],
+    "#5a2433"
+   ]
+  ]
  }
 }

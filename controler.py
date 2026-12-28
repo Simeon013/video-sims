@@ -3,7 +3,7 @@ import subprocess, json, sys, re, numpy as np
 def controle(f):
     d=json.loads(subprocess.run(['ffprobe','-v','error','-show_streams','-show_format','-of','json',f],capture_output=True,text=True,check=True).stdout); P=[]; v=[s for s in d['streams'] if s['codec_type']=='video']; a=[s for s in d['streams'] if s['codec_type']=='audio']; t=float(d['format']['duration'])
     if not v or (v[0]['width'],v[0]['height'])!=(1080,1920): P.append('format')
-    if not 10<=t<=90: P.append(f'duree {t:.0f}s')
+    if not 30<=t<=110: P.append(f'duree {t:.0f}s')
     if int(d['format']['size'])>95e6: P.append('trop lourd')
     if not a: P.append('pas de son')
     else:

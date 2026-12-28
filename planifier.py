@@ -8,21 +8,32 @@ lire=lambda f:json.load(open(f));
 def ecrire(f,d): json.dump(d,open(f,'w'),indent=1,ensure_ascii=False)
 E=lire('etat.json'); EP=lire('episodes.json'); G='ABCDEFGH'
 SOMBRE=['#2b2f5c','#4a2358','#123f52','#5a2433','#1f4a3a','#3b2a6b']; VIF=[[38,176,160],[74,120,240],[255,150,80],[60,190,235],[120,96,235],[240,96,130],[250,196,60],[90,190,90]]
-PISTE=[['#25cbd8','#7a6cf0','#ff8f6b','#3fc97f'],['#ff7a9c','#ffb347','#5ec8f2','#9b7bff'],['#45d0a0','#4d8df5','#ffd05a','#f77f7f'],['#ff9d5c','#58c4f6','#b58cff','#6fdc8c']]; DUO=[['#6a4df5','#ff7a3d'],['#19a8c9','#ff5b8a'],['#ff9d2e','#5b3df0'],['#22b07d','#ffcf3d'],['#e8486b','#3dc8ff'],['#3a5bff','#ffb52e']]
+PISTE=[['#25cbd8','#7a6cf0','#ff8f6b','#3fc97f'],['#ff7a9c','#ffb347','#5ec8f2','#9b7bff'],['#45d0a0','#4d8df5','#ffd05a','#f77f7f'],['#ff9d5c','#58c4f6','#b58cff','#6fdc8c']]
 def neuf(cle,choix,r,garde):
     """Un element pas utilise recemment ; les demandes des commentaires passent d'abord"""
     vus=E['vus'].setdefault(cle,[]); dem=[z for z in E['demandes'].get(cle,[]) if z in choix and z not in vus[-10:]]
     z=dem[0] if dem else r.choice([c for c in choix if c not in vus[-min(garde,len(choix)-2):]])
     if dem: E['demandes'][cle].remove(z)
     vus.append(z); return z
+CLAIR=['#6a4df5','#19a8c9','#ff9d2e','#22b07d','#e8486b','#3a5bff','#c44df0']
 def devine(n,r):
-    c=r.choice([k for k in CAT if k!=E.get('derniere_cat')]); E['derniere_cat']=c; nom=neuf('devine',list(CAT[c]),r,999); image(nom); m=r.choice(SOMBRE)
-    return dict(nom=nom,titre='GUESS THE '+c,fond=r.choice(VIF),theme=dict(mur=m,bande='#ffd34d',encre=m),seed=n+100)
+    M=[]; mod=['chute']+r.sample(['retourne','melange','zoom'],3)+['gris']; cat=r.sample(list(CAT),3)+r.sample(list(CAT),2); fo=r.sample(VIF,5); mu=r.sample(SOMBRE,5)
+    dem=[z for z in E['demandes'].get('devine',[]) if any(z in c for c in CAT.values())]
+    if dem: cat[1]=next(k for k in CAT if dem[0] in CAT[k])
+    for i in range(5): nom=neuf('devine',list(CAT[cat[i]]),r,100//3); image(nom); M.append([nom,mod[i],fo[i],mu[i]])
+    return dict(manches=M,titre='5 ROUNDS',seed=n+100)
 def matiere(n,r):
-    o=neuf('matiere',list(ARTICLE),r,999); image(o); a=[z for z in('press','ball','grid') if z!=E.get('derniere_action')]; act=r.choice(a); E['derniere_action']=act
-    # le caoutchouc ne passe pas la grille
-    dur=r.choice([['ICE','SAND'],['JELLY' if act=='grid' else 'RUBBER','ICE'],['SAND','JELLY']]); mats=(dur+[r.choice(['HONEY','CLAY','BUTTER'])]); r.shuffle(mats)
-    return dict(objet=o,article=ARTICLE[o],matieres=mats,action=act,theme=r.choice(DUO),taille=.74 if act=='grid' else .84,duree=dict(press=4.2,ball=3.6,grid=5.)[act])
+    from sim_matiere import MAT, SPECIAL
+    # la derniere manche est un mystere : le plus souvent indestructible, parfois un piege
+    mats=r.sample([m for m in MAT if m!='WATER'],9)
+    if r.random()<.25: mats[-1:]=['WATER']; fin=r.choice(['GOLD','RUBBER']) ; mats=[m for m in mats if m!=fin]; mats+=r.sample([m for m in MAT if m not in mats and m!=fin],9-len(mats))
+    else: fin=r.choice(SPECIAL)
+    r.shuffle(mats); M=[]; av=''
+    for i,m in enumerate(mats+[fin]):
+        o=neuf('matiere',list(ARTICLE),r,30); image(o)
+        # le caoutchouc et la mousse ne passent pas la grille
+        ok=[a for a in('press','ball','grid','cannon','roller','mixer') if a!=av and not(a=='grid' and m in('RUBBER','FOAM','GOLD'))]; av='press' if i==9 else r.choice(ok); c=CLAIR[(i*3+n)%7]; M.append([o,ARTICLE[o],m,av,c,CLAIR[(i*3+n+4)%7]])
+    return dict(manches=M)
 def course(n,r):
     c=E['coupe']; k=c['etape'] # 0-7 groupes, 8-9 demi-finales, 10 finale
     if k==0 and not c['groupes']:
@@ -31,7 +42,9 @@ def course(n,r):
     elif k<10: s=c['qualifies']; p=s[(k-8)*8:(k-8)*8+8]; q=4; titre=f'SEMI-FINAL {k-7}'; suite='Next: Semi-final 2!' if k==8 else 'Next: THE FINAL!'
     else: p=c['demi']; q=1; titre='THE FINAL'; suite='New World Cup starts next. Is your country in?'
     assert len(p)==8,'la course precedente n a pas de resultat'
-    return dict(groupe=titre,pays=p,q=q,suite=suite,piste=n+100,modules=6 if k<10 else 9,cible=19 if k<10 else 27,theme=r.choice(PISTE))
+    # trois formats a tour de role ; les demies a elimination, la finale en duels
+    mode='duel' if k==10 else 'survie' if k>7 else ('course','survie','duel')[(k+c['numero'])%3]
+    return dict(mode=mode,groupe=titre,pays=p,q=q,suite=suite,piste=n+100,modules=14,cible=dict(course=48,survie=52,duel=0)[mode],theme=r.choice(PISTE))
 def resultat(nom):
     d=lire(f'data/{nom}.json'); c=E['coupe']; k=c['etape']; assert E['en_cours'].get('course')==nom,'deja enregistre'
     g=[d['pays'][i] for i in d['cl'][:d['q']]]

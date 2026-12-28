@@ -20,45 +20,70 @@ def main(nom):
         for t,im,x,c in D['ev']:
             v=min(im/16,1)*.9; p=(x-3)/3; add(t,blop(95+c*6+g.uniform(-8,8),.26),v,p); add(t+.01,squish(.2,g),v*.5,p); add(t,marimba(deg(c%10,330)),v*.13,p)
         add(D['fin'],souffle(1.1,g),.5); [add(D['fin']+i*.075,blop(330-i*17,.16),.35) for i in range(15)]
-    if ty=='devine':
-        tot=sum(D['tics']); cum=0; m=max(D['tics'])
-        for f,z in enumerate(D['tics']):
-            cum+=z
-            if D['fin']<f/30: break
-            for _ in range(int(min(z/m*5,3)+g.random()*(z>0))):
-                k=int(9*cum/tot)+g.integers(0,4); add(f/30+g.uniform(0,.033),marimba(deg(k,392)),.11,g.uniform(-.9,.9)); add(f/30+g.uniform(0,.033),clic(g),.05,g.uniform(-.9,.9))
-        [add(D['tf']+.95+i*.09,note(deg(k,392),1.3,4),.3) for i,k in enumerate((0,2,3,5))]; add(D['fin'],souffle(1.3,g),.7); [add(D['fin']+.1+i*.03,marimba(deg(14-i//3,392)),.12,g.uniform(-1,1)) for i in range(40)]
-    if ty=='matiere':
-        nf=D['nf']; fm=max(max(z) for z in D['force'])+1e-9
-        for k,m in enumerate(D['mat']):
-            t0=k*nf/30; F=np.array(D['force'][k])/fm; F=F/max(F.max(),1e-9); Y=np.array(D['outil'][k]); add(t0,note(deg(k*2,392),.6,7),.3); add(t0,souffle(.35,g),.35)
+    def rythme(t,fin,p0=.25,p1=.18,v=1.):
+        """Batterie qui accelere jusqu'a la fin"""
+        t1=t; k=0
+        while t<fin:
+            if k%4==0: add(t,tamb(56),.42*v)
+            if k%4==2: add(t,clic(g),.2*v); add(t,tamb(170,.1),.14*v)
+            if k%2: add(t,clic(g),.06*v)
+            if k%8 in(0,3,6): add(t,note(deg((0,0,3,2)[k//16%4],98),.3,9),.2*v)
+            t+=p0-(p0-p1)*(t-t1)/(fin-t1); k+=1
+    if ty=='quiz':
+        T=D['T']
+        for i,m in enumerate(D['manches']):
+            t0=m['f0']/30; add(t0,note(deg(i*2,392),.6,7),.3); add(t0,souffle(.35,g),.35); rythme(t0+.1,t0+T,.25,.16,.7); z=np.array(m['tics']); mx=max(z.max(),1e-9)
+            for f,q in enumerate(z):
+                t=t0+f/30
+                if f/30>T+.1 or q<=0: continue
+                if m['mode'] in('chute','gris'):
+                    for _ in range(int(min(q/mx*5,3)+g.random())): k=int(9*m['pct'][f])+g.integers(0,4); add(t+g.uniform(0,.033),marimba(deg(k,392 if m['mode']=='chute' else 294)),.11,g.uniform(-.9,.9)); add(t+g.uniform(0,.033),clic(g),.05,g.uniform(-.9,.9))
+                elif m['mode']=='zoom': add(t,marimba(deg(int(10*m['pct'][f]),294)),.2)
+                else: add(t,marimba(deg(int(9*m['pct'][f])+g.integers(0,4),392)),.17,g.uniform(-.8,.8)); add(t,blop(300+300*m['pct'][f],.1),.12)
+            for k in range(3): add(t0+T-1.2+k*.4,note(784,.12,18),.25)
+            [add(t0+T+k*.08,note(deg(q,392+20*i),1.2,4),.3) for k,q in enumerate((0,2,3,5))]; add(t0+T,tamb(52,.5),.6); add(t0+T+D['rev'],souffle(.6,g),.6)
+        [add(D['fin']+.25+i*.16,note(deg(z,392),1.2,4),.3) for i,z in enumerate((7,5,3,2))]; add(D['fin']+1,note(784,1.3,3),.35)
+    if ty=='labo':
+        MM=D['manches']
+        for k,m in enumerate(MM):
+            t0=m['f0']/30; nf=m['nf']; F=np.array(m['force']); F=F/max(F.max(),1e-9); Y=np.array(m['outil']); mat=m['mat']; act=m['act']; add(t0,note(deg(k,392),.6,7),.3); add(t0,souffle(.35,g),.35)
+            if m['casse']>0: # la presse force, grince, puis casse
+                c=m['casse']; [add(t0+z,tamb(40+z*14,.14),.12+.2*z/c) for z in np.arange(0,c,.07)]; [add(t0+z,note(g.uniform(900,2200),.25,14,(1,.6,.5)),.12*z/c,g.uniform(-.6,.6)) for z in np.arange(.9,c,.09)]
+                add(t0+c,tamb(42,.9),1.3); add(t0+c,souffle(.5,g),1.); [add(t0+c+g.uniform(0,1.1),note(g.uniform(700,3000),.4,11,(1,.7,.5)),.2,g.uniform(-.9,.9)) for _ in range(34)]; [add(t0+c+.45+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7))]; continue
             for f in range(1,nf):
-                a=F[f]; t=t0+f/30; mv=abs(Y[f]-Y[f-1])>.0004
-                if D['act']!=1 and mv and f%2==0: add(t,tamb(44,.12),.09) # moteur
-                if a<.02 or not (mv or D['act']==1): continue
+                a=F[f]; t=t0+f/30; mv=np.abs(Y[f]-Y[f-1]).max()>.0004
+                if act in(0,2,4,5) and mv and f%2==0: add(t,tamb(44 if act!=5 else 78,.12),.09)
+                if a<.02 or not (mv or act in(1,3)): continue
                 a=a**.45
-                if m in('JELLY','RUBBER'):
+                if mat in('JELLY','RUBBER','FOAM'):
                     if f%4==0: add(t,blop(110+130*(f/nf)+g.uniform(-18,18),.2),.4*a); add(t,squish(.16,g),.35*a)
-                elif m in('HONEY','CLAY','BUTTER'):
-                    if f%5==0: add(t,squish(.3,g),.75*a); add(t,blop(80+g.uniform(0,50),.24),.3*a)
+                elif mat in('HONEY','CLAY','BUTTER','SLIME','LAVA','WAX','GOLD','WATER'):
+                    if f%5==0: add(t,squish(.3,g),.75*a); add(t,blop((160 if mat in('SLIME','WATER') else 80)+g.uniform(0,50),.24),.3*a)
                 else:
-                    for _ in range(int(g.poisson(9*a))): add(t+g.uniform(0,.033),clic(g),g.uniform(.05,.3)*a*(1.6 if m=='ICE' else 1),g.uniform(-.8,.8))
-                    if m=='ICE' and g.random()<.35: add(t,marimba(g.uniform(1500,3200)),.14*a,g.uniform(-.8,.8))
-                    if m=='SAND': add(t,squish(.08,g),.3*a)
-            i=int(F.argmax()); add(t0+i/30,tamb(52,.5),.9 if D['act']==1 else .45)
-        [add(n/SR-1.5+i*.1,note(deg(z,392),1.2,4),.26) for i,z in enumerate((0,2,4))]
-    if ty=='course':
+                    for _ in range(int(g.poisson(9*a))): add(t+g.uniform(0,.033),clic(g),g.uniform(.05,.3)*a*(1.6 if mat in('ICE','GLASS') else 1),g.uniform(-.8,.8))
+                    if mat in('ICE','GLASS') and g.random()<.4: add(t,marimba(g.uniform(1500,3600)),.16*a,g.uniform(-.8,.8))
+                    if mat in('SAND','SNOW'): add(t,squish(.08,g),.3*a)
+            i=int(F.argmax()); add(t0+i/30,tamb(52,.5),.9 if act in(1,3) else .45)
+        z=MM[-1]; rythme(.2,(z['f0'])/30+max(z['casse'],2.)-.2,.27,.19,.5); [add(n/SR-2+i*.1,note(deg(z,392),1.2,4),.26) for i,z in enumerate((0,2,4))]
+    if ty=='survie':
         for t,im,x,i,y in D['ev']:
-            pr=min(im/9,1)**1.4; add(t,marimba(deg(i,294)),pr*.4,x/5); add(t,clic(g),pr*.3,x/5)
-        ta=D['t'][D['gag']]; [add(t0,note(587,.15,16),.28) for t0 in(.15,.65)]; add(D['tg'],note(1175,.5,7),.35); add(D['tg'],tamb(70),.8)
-        t=D['tg']; k=0
-        while t<ta: # le rythme accelere jusqu'a l'arrivee
-            pas=.25-.07*(t/ta); 
-            if k%4==0: add(t,tamb(56),.5)
-            if k%4==2: add(t,clic(g),.22); add(t,tamb(170,.1),.16)
-            if k%2: add(t,clic(g),.07)
-            t+=pas; k+=1
-        [add(ta+i*.11,note(deg(z,392),1.5,3),.36) for i,z in enumerate((0,2,3,5,7,8))]; add(ta,tamb(48,.6),1.)
+            pr=min(im/9,1)**1.4; add(t,marimba(deg(i,294)),pr*.3,x/5); add(t,clic(g),pr*.22,x/5)
+        for t,i,bon in D['tel']: [add(t+k*.05,note(deg(z,523),.25,12),.2) for k,z in enumerate((0,2,4) if bon else (4,2,0))]
+        for i,c in enumerate(D['cas']):
+            if c>=0: add(c,marimba(deg(i%9,784)),.2,g.uniform(-.7,.7)); add(c,clic(g),.12)
+        [add(t0,note(587,.15,16),.28) for t0 in(.15,.6)]; add(D['tg'],note(1175,.5,7),.35); add(D['tg'],tamb(70),.8)
+        if D['mode']=='duel':
+            for d in D['duels']:
+                rythme(d['f0']/30+D['tg'],d['fin'],.25,.17,.9); add(d['f0']/30,souffle(.4,g),.4)
+                [add(d['fin']+k*.09,note(deg(z,392),1.,5),.3) for k,z in enumerate((0,2,3,5))]
+        elif D['mode']=='survie':
+            t=D['tg']
+            for e in sorted(z for z in D['el'] if z>=0):
+                rythme(t,e,.25,.17,.9); t=min(e+1.,D['fin'])
+        else: rythme(D['tg'],D['fin'],.25,.165)
+        for e in D['el']:
+            if e>=0: add(e,tamb(42,.8),1.1); add(e,souffle(.45,g),.8); [add(e+k*.12,note(z,.4,7),.22) for k,z in enumerate((330,262,196))] if D['mode']=='survie' else None
+        ta=D['fin']; [add(ta+i*.11,note(deg(z,392),1.5,3),.36) for i,z in enumerate((0,2,3,5,7,8))]; add(ta,tamb(48,.6),1.)
     r=g.normal(size=(int(1.1*SR),2))*np.exp(-np.arange(int(1.1*SR))/SR*6)[:,None]; r/=np.sqrt((r**2).sum(0)); N=len(b)+len(r)
     b+=.16*np.fft.irfft(np.fft.rfft(b,N,axis=0)*np.fft.rfft(r,N,axis=0),N,axis=0)[:len(b)]
     b=b[:n]; b=np.tanh(b/np.percentile(np.abs(b),99.7)*.8)*.85; b[-800:]*=np.linspace(1,0,800)[:,None]
