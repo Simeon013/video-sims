@@ -7,6 +7,8 @@ G=32; DX=1/G; NX,NY,NZ=68,70,26; FPS=30; SOL=4*DX; ZC=NZ*DX/2; XC=NX*DX/2; HB=.6
 # mu, lambda, seuil, genre : 0 elastique, 1 plastique, 2 visqueux (seuil = temps), 3 casse en grains
 MAT=dict(JELLY=(75.,190.,9.,0),RUBBER=(210.,320.,9.,0),FOAM=(45.,40.,9.,0),CLAY=(170.,260.,.035,1),BUTTER=(100.,240.,.02,1),WAX=(230.,300.,.022,1),GOLD=(400.,460.,.012,1),HONEY=(60.,220.,.13,2),SLIME=(40.,200.,.45,2),LAVA=(80.,240.,.25,2),WATER=(8.,220.,.004,2),SAND=(170.,230.,.045,3),ICE=(330.,430.,.03,3),SNOW=(100.,130.,.03,3),CHOCOLATE=(230.,300.,.06,3),GLASS=(360.,420.,.017,3))
 SPECIAL=('STEEL','DIAMOND'); OUTIL=dict(press=0,ball=1,grid=2,cannon=3,roller=4,mixer=5); DUREE=[3.4,2.9,3.9,2.8,3.7,3.9]
+# Chaque manche prend son temps : l'objet presente, l'action a vitesse tranquille, le resultat
+RAL=[1.3,1.25,1.2,1.35,1.2,1.15]; INTRO=54; RESTE=36
 @njit(fastmath=True,cache=True)
 def propre(a,V):
     """Valeurs et vecteurs propres d'une matrice symetrique 3x3 (Jacobi)"""
@@ -131,20 +133,20 @@ def trajet(act,t):
     if act==4: return -.4+t*.86,SOL+.37,-t*.86/.3
     k=min(t/1.7,1); return XC,1.15+(SOL+.1-1.15)*k*k*(3-2*k),t*9.
 def essai(z):
-    nom,mat,act,taille=z; bas=SOL+.005 if act!=2 else HB+RB+.03; x,col,vol=objet(nom,taille if act!=2 else taille*.88,bas); n=len(x); nf=int((DUREE[act] if mat not in SPECIAL else 4.8)*FPS)
+    nom,mat,act,taille=z; bas=SOL+.005 if act!=2 else HB+RB+.03; x,col,vol=objet(nom,taille if act!=2 else taille*.88,bas); n=len(x); nf=int((DUREE[act] if mat not in SPECIAL else 4.8)*FPS*RAL[act]); fs=FPS*RAL[act]
     if mat in SPECIAL: # l'objet ne bouge pas, c'est la presse qui casse
-        haut=x[:,1].max()+.012; Y=[max(haut,1.16-(1.16-haut)*min(f/FPS/.9,1)**1.0) for f in range(nf)]; return np.repeat((x*10000).astype(np.int16)[None],nf,0),col,[0 if f/FPS<.9 else min((f/FPS-.9)/1.1,1) for f in range(nf)],[(XC,y,0.) for y in Y],[1.]*nf,.9+1.25
-    mu,la,se,ge=MAT[mat]; sub=int(60*np.sqrt(la+2*mu)/18.4)+(6 if act<3 else 14); v=np.zeros((n,3)); C=np.zeros((n,3,3)); B=np.tile(np.eye(3),(n,1,1)); g=np.random.default_rng(3); res=g.uniform(.6,1.7,144)[np.clip((x[:,0]-.5)*11,0,11).astype(int)*12+np.clip(x[:,1]*11,0,11).astype(int)]; dom=np.zeros(n)
+        haut=x[:,1].max()+.012; Y=[max(haut,1.16-(1.16-haut)*min(f/fs/.9,1)) for f in range(nf)]; return np.repeat((x*10000).astype(np.int16)[None],nf,0),col,[0 if f/fs<.9 else min((f/fs-.9)/1.1,1) for f in range(nf)],[(XC,y,0.) for y in Y],[1.]*nf,INTRO/FPS+(.9+1.25)*RAL[act]
+    mu,la,se,ge=MAT[mat]; sub=int((60*np.sqrt(la+2*mu)/18.4+(6 if act<3 else 14))/RAL[act])+1; v=np.zeros((n,3)); C=np.zeros((n,3,3)); B=np.tile(np.eye(3),(n,1,1)); g=np.random.default_rng(3); res=g.uniform(.6,1.7,144)[np.clip((x[:,0]-.5)*11,0,11).astype(int)*12+np.clip(x[:,1]*11,0,11).astype(int)]; dom=np.zeros(n)
     i=g.integers(0,n,9000); j=g.integers(0,n,(9000,60)); d=np.linalg.norm(x[j]-x[i][:,None],axis=2); ok=(d>.09)&(d<.17); w=ok.any(1); i=i[w]; j=j[w,ok[w].argmax(1)]; d0=np.linalg.norm(x[i]-x[j],axis=1)
     gr=np.zeros((NX,NY,NZ,3)); gm=np.zeros((NX,NY,NZ)); out=[]; F=[]; Y=[]; V=[]
     for f in range(nf):
-        q=np.linalg.norm(x[i]-x[j],axis=1)/d0; V.append(float(np.clip((((q>.78)&(q<1.28)).mean()-.2)/.8,.01,.97))); out.append((x*10000).astype(np.int16)); a=trajet(act,f/FPS); b=trajet(act,(f+1)/FPS); Y.append(a); F.append(image(x,v,C,B,dom,res,vol,mu,la,se,ge,1/FPS/sub,sub,act,a[0],(b[0]-a[0])*FPS,a[1],(b[1]-a[1])*FPS,a[2],(b[2]-a[2])*FPS,gr,gm))
+        q=np.linalg.norm(x[i]-x[j],axis=1)/d0; V.append(float(np.clip((((q>.78)&(q<1.28)).mean()-.2)/.8,.01,.97))); out.append((x*10000).astype(np.int16)); a=trajet(act,f/fs); b=trajet(act,(f+1)/fs); Y.append(a); F.append(image(x,v,C,B,dom,res,vol,mu,la,se,ge,1/fs/sub,sub,act,a[0],(b[0]-a[0])*fs,a[1],(b[1]-a[1])*fs,a[2],(b[2]-a[2])*fs,gr,gm))
     print(nom,mat,act,n,'grains, survie',round(V[-1]*100),'%',flush=True); return np.array(out),col,F,Y,V,-1.
 def main(cle,manches,taille=.8):
     """manches : liste de [objet, article, matiere, outil, couleur du fond, couleur du socle]"""
     with Pool(4) as p: R=p.map(essai,[(o,m,OUTIL[a],taille) for o,_,m,a,_,_ in manches],chunksize=1)
     M=[]; deb=0; f0=0
     with open(f'data/{cle}.bin','wb') as h:
-        for (o,art,m,a,c1,c2),(x,col,F,Y,V,casse) in zip(manches,R): x.tofile(h); M.append(dict(article=art,mat=m,act=OUTIL[a],c1=c1,c2=c2,f0=f0,nf=len(x),nb=len(col),deb=deb,col=col.tolist(),force=F,outil=Y,survie=V,casse=casse)); deb+=x.size; f0+=len(x)
-    fin=70; json.dump(dict(type='labo',n=f0+fin,manches=M,sol=SOL,xc=XC,zc=ZC,hb=HB,rb=RB,pas=PAS,r=DX/1.62*.66,duree=(f0+fin)/FPS),open(f'data/{cle}.json','w')); print(cle,round((f0+fin)/FPS,1),'s',[(z['mat'],round(z['survie'][-1]*100)) for z in M])
+        for (o,art,m,a,c1,c2),(x,col,F,Y,V,casse) in zip(manches,R): x.tofile(h); ns=len(x); nf=INTRO+ns+RESTE; pad=lambda z,d,e:[d]*INTRO+list(z)+[e]*RESTE; F=pad(F,0,0); Y=pad(Y,Y[0],Y[-1]); V=pad(V,V[0],V[-1]); M.append(dict(article=art,mat=m,act=OUTIL[a],c1=c1,c2=c2,f0=f0,nf=nf,ns=ns,nb=len(col),deb=deb,col=col.tolist(),force=F,outil=Y,survie=V,casse=casse)); deb+=x.size; f0+=nf
+    fin=100; json.dump(dict(type='labo',n=f0+fin,manches=M,sol=SOL,xc=XC,zc=ZC,hb=HB,rb=RB,intro=INTRO,pas=PAS,r=DX/1.62*.66,duree=(f0+fin)/FPS),open(f'data/{cle}.json','w')); print(cle,round((f0+fin)/FPS,1),'s',[(z['mat'],round(z['survie'][-1]*100)) for z in M])
 if __name__=='__main__': main(sys.argv[1],**json.load(open('episodes.json'))[sys.argv[1]])

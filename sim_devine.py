@@ -54,7 +54,7 @@ def pas(p,q,v,n,peg,rp,ouv,dt,sub,tic):
         for i in range(n):
             v[i]=(p[i]-q[i])/dt*.9985; s=np.sqrt((v[i]**2).sum())
             if s>16: v[i]*=16/s
-T=7.6; REV=1.75; SORT=.55
+T=11.5; REV=2.5; SORT=.55
 def grille():
     d=2*R*1.02; h=d*.866; return np.array([(R+.06+i*d+(d/2 if j%2 else 0),R+j*h) for j in range(int((BY-.1)/h)) for i in range(int((BX-.3)/d))])
 def couleurs(p,im):
@@ -65,7 +65,7 @@ def manche(z):
     if mode in('chute','gris'):
         peg=PEG; N=int(BX*BY*.93*.875/(np.pi*R*R)); PRE=1.; p=np.zeros((N,2)); q=p.copy(); v=p.copy(); fr=[]; n=0; tt=[]
         for f in range(int(PRE*FPS)+nf):
-            t=f/FPS; cible=min(N,int(N*(.012*min(t/.5,1)+.988*min(t/(T+PRE-1.),1)**1.15)))
+            t=f/FPS; cible=min(N,int(N*(.012*min(t/.5,1)+.988*min(t/(T+PRE-1.),1)**1.3)))
             while n<cible: p[n]=(rng.uniform(.4,BX-.4),BY+5.2+rng.uniform(0,.6)); v[n]=(rng.uniform(-1,1),-7); n+=1
             tic=np.zeros(1); pas(p,q,v,n,peg,.17,f>=int(PRE*FPS)+fz,1/FPS/SUB,SUB,tic); o=np.full((N,3),-60.); o[:n,:2]=p[:n]; o[:n,2]=0; fr.append(o.astype(np.float32)); tt.append(tic[0])
         fr=np.array(fr[int(PRE*FPS):]); tics=np.array(tt[int(PRE*FPS):]); col=couleurs(fr[fz-1],im); pct=(fr[:,:,1]>-50).mean(1)
@@ -73,11 +73,11 @@ def manche(z):
         g=grille(); N=len(g); col=couleurs(g,im); fr=np.zeros((nf,N,3),np.float32); fr[:,:,:2]=g; t=np.arange(nf)/FPS
         if mode=='retourne':
             # paquets de cases au hasard, les bords d'abord pour garder le suspense
-            c=np.floor(g/1.05).astype(int); k=c[:,0]*100+c[:,1]; u,inv=np.unique(k,return_inverse=True); d=np.array([np.hypot(*(g[inv==i].mean(0)-(BX/2,BY/2))/(BX/2,BY/2)) for i in range(len(u))]); o=np.argsort(np.argsort(-d*.5+rng.uniform(0,1,len(u)))); tc=(.2+(o/len(u))**.85*(T-.4))[inv]; pct=np.array([(tc<=x).mean() for x in t]); tics=np.array([((o/len(u))**.85*(T-.4)+.2<=x).sum() for x in t]); tics=np.diff(tics,prepend=0.); fr[:,:,2]=np.clip(1-np.abs(t[:,None]-tc[None]-.1)/.16,0,1)*.55
+            c=np.floor(g/1.05).astype(int); k=c[:,0]*100+c[:,1]; u,inv=np.unique(k,return_inverse=True); d=np.array([np.hypot(*(g[inv==i].mean(0)-(BX/2,BY/2))/(BX/2,BY/2)) for i in range(len(u))]); o=np.argsort(np.argsort(-d*.5+rng.uniform(0,1,len(u)))); h=.8+(o/len(u))**.8*(T-1); tc=h[inv]; pct=np.array([(tc<=x).mean() for x in t]); tics=np.array([(h<=x).sum() for x in t]); tics=np.diff(tics,prepend=0.); fr[:,:,2]=np.clip(1-np.abs(t[:,None]-tc[None]-.1)/.16,0,1)*.55
         if mode=='melange':
-            o=rng.permutation(N); de=rng.permutation(N); t0=.35+(np.argsort(np.argsort(rng.uniform(0,1,N)))/N)**.9*(T-1.35); k=np.clip((t[:,None]-t0[None])/.95,0,1); e=k*k*(3-2*k); D=g[de]; fr[:,:,:2]=(D[None]+(g-D)[None]*e[:,:,None]); fr[:,:,2]=np.sin(np.pi*e)*1.1; pct=(k>=1).mean(1); tics=np.diff(pct,prepend=0.)*60
+            o=rng.permutation(N); de=rng.permutation(N); t0=.9+(np.argsort(np.argsort(rng.uniform(0,1,N)))/N)**.85*(T-2.1); k=np.clip((t[:,None]-t0[None])/1.2,0,1); e=k*k*(3-2*k); D=g[de]; fr[:,:,:2]=(D[None]+(g-D)[None]*e[:,:,None]); fr[:,:,2]=np.sin(np.pi*e)*1.1; pct=(k>=1).mean(1); tics=np.diff(pct,prepend=0.)*60
         if mode=='zoom':
-            A=np.asarray(Image.open(f'sujets/{nom}.png').convert('RGBA').resize((60,60))).astype(float); best=max(((A[y-5:y+6,x-5:x+6,:3].std((0,1)).sum()*(A[y-5:y+6,x-5:x+6,3].min()>200)+rng.uniform(0,9),x,y) for x in range(6,54) for y in range(6,54))); q=np.clip(t/T,0,1); cx=BX*(.05+.9*best[1]/60); cy=BY*(1-(.11+.77*best[2]/60)); k=q**1.5; cam=[[cx+(5-cx)*a**.8,cy+(7.7-cy)*a**.8,9*(57.5/9)**a] for a in k]; pct=q; tics=(np.arange(nf)%4==0)*1.*(t<T)
+            A=np.asarray(Image.open(f'sujets/{nom}.png').convert('RGBA').resize((60,60))).astype(float); best=max(((A[y-5:y+6,x-5:x+6,:3].std((0,1)).sum()*(A[y-5:y+6,x-5:x+6,3].min()>200)+rng.uniform(0,9),x,y) for x in range(6,54) for y in range(6,54))); q=np.clip((t-.8)/(T-.8),0,1); cx=BX*(.05+.9*best[1]/60); cy=BY*(1-(.11+.77*best[2]/60)); k=q**1.5; cam=[[cx+(5-cx)*a**.8,cy+(7.7-cy)*a**.8,9*(57.5/9)**a] for a in k]; pct=q; tics=(np.arange(nf)%4==0)*1.*(t<T)
         dt=np.maximum(t-(T+REV),0); fr[:,:,1]-=(dt[:,None]*rng.uniform(4,9,N)[None]+30*dt[:,None]**2)
     if mode=='gris': tc=np.full(N,T+.15)
     pct=np.where(np.arange(nf)>=int(T*FPS),1.,np.minimum(pct,.99)); print(nom,mode,N,flush=True)

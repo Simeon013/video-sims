@@ -4,7 +4,7 @@ from banque import PAYS
 import numpy as np, json, sys
 from numba import njit
 from multiprocessing import Pool
-R=.44; FPS=30; SUB=16; X=5.; TG=1.0; PEN=2.5
+R=.44; FPS=36; VID=30; SUB=13; X=5.; TG=1.7; PEN=2.5 # simule a 36 images/s, montre a 30 : ralenti de 1,2
 # Segment : x1 y1 x2 y2 mode amp w ph rebond tapis couleur | mode 0 fixe 1 glisse en x 2 glisse en y 3 tourne 4 balance (milieu) 5 pendule (bout 1) 6 trappe (bout 1)
 # Rond : x y r rebond mode amp w ph cassable | mode 0 fixe 1 glisse en x 2 orbite 3 pendule ; Zone : x1 y1 x2 y2 ay frein genre w ph ; Portail : x y r x2 y2 bon
 class T:
@@ -199,7 +199,7 @@ def note(s):
     if MODE=='course':
         d=np.where(pas[0]<0,1e9,pas[0]); cl=np.argsort(d); n=int(fin*FPS); rg=lambda x:np.argsort(np.argsort(o[min(int(n*x),n-1),:,1]))
         rem=sum(max(rg(x)[cl[0]]-1,0)*w for x,w in((.45,.5),(.65,.9),(.8,1.4))); l=o[45:n:4,:,1].argmin(1); ch2=min((np.diff(l)!=0).sum(),25); y=np.sort(o[n,:,1]); serre=1/(1+max(y[Q]-y[Q-1],0))
-        m=o[45:n,:,1].min(1); lent=max(0,4.5-(m[:-90]-m[90:]).min()) # le premier ne doit jamais pietiner 3 s
+        m=o[45:n,:,1].min(1); lent=max(0,4.5-(m[:-3*FPS]-m[3*FPS:]).min()) # le premier ne doit jamais pietiner 3 s
         return -lent*1.6+rem*.8+ch2*.12+serre*4-abs(fin-EP['cible'])*.3,s,fin,float(rg(.65)[cl[0]]+1)
     serre=0; ch2=0; deb=np.r_[TG,ouv[:-1]]; dur=ch-deb
     for e in range(len(LIG)):
@@ -230,6 +230,6 @@ if __name__=='__main__':
             if MODE=='course': o=o[:int((fin+3.6)*FPS)]; cl=[int(i) for i in np.argsort(np.where(pas[0]<0,1e6+o[-1,:,1],pas[0]))]
             else: viv=[i for i in range(8) if el[i]<0]; viv.sort(key=lambda i:pas[-1,i] if pas[-1,i]>=0 else 1e9); cl=viv+[int(i) for i in np.argsort(-el) if el[i]>=0]
             tel=[(f/FPS,int(i),float(tl[f,i]-1)) for f in range(len(o)) for i in range(8) if tl[f,i]>0]; D=dict(ouv=ouv.tolist(),ch=ch.tolist(),pas=pas[0].tolist())
-    nf=len(o); print(nom,MODE,'longueur',round(-LIG[-1]),'choisi',[round(float(z),2) for z in b],[EP['pays'][i] for i in cl[:Q]],round(nf/FPS,1),'s |',*NOMS,flush=True); o.astype(np.float32).tofile(f'data/{nom}.bin')
+    nf=len(o); print(nom,MODE,'longueur',round(-LIG[-1]),'choisi',[round(float(z),2) for z in b],[EP['pays'][i] for i in cl[:Q]],round(nf/VID,1),'s |',*NOMS,flush=True); o.astype(np.float32).tofile(f'data/{nom}.bin')
     ev=[(f/FPS,float(imps[f,i]),float(o[f,i,0]),i,float(o[f,i,1])) for f in range(1,nf) for i in range(8) if o[f,i,1]<500 and (el[i]<0 or f/FPS<el[i]) and imps[f,i]>2.2 and imps[f-1,i]<2.2]
-    json.dump(dict(type='survie',mode=MODE,n=nf,R=R,X=X,S=S.tolist(),C=C.tolist(),Z=Z.tolist(),P=P.tolist(),lig=LIG.tolist(),pen=PEN,el=el.tolist(),cas=cas.tolist(),tel=tel,fin=float(fin),pays=EP['pays'],noms=[PAYS[z] for z in EP['pays']],cl=cl,q=Q,tg=TG,ev=ev,duree=nf/FPS,groupe=EP['groupe'],suite=EP['suite'],theme=EP['theme'],**D),open(f'data/{nom}.json','w'))
+    json.dump(dict(type='survie',mode=MODE,fs=FPS,n=nf,R=R,X=X,S=S.tolist(),C=C.tolist(),Z=Z.tolist(),P=P.tolist(),lig=LIG.tolist(),pen=PEN,el=el.tolist(),cas=cas.tolist(),tel=tel,fin=float(fin),pays=EP['pays'],noms=[PAYS[z] for z in EP['pays']],cl=cl,q=Q,tg=TG,ev=ev,duree=nf/VID,groupe=EP['groupe'],suite=EP['suite'],theme=EP['theme'],**D),open(f'data/{nom}.json','w'))

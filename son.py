@@ -32,7 +32,7 @@ def main(nom):
     if ty=='quiz':
         T=D['T']
         for i,m in enumerate(D['manches']):
-            t0=m['f0']/30; add(t0,note(deg(i*2,392),.6,7),.3); add(t0,souffle(.35,g),.35); rythme(t0+.1,t0+T,.25,.16,.7); z=np.array(m['tics']); mx=max(z.max(),1e-9)
+            t0=m['f0']/30; add(t0,note(deg(i*2,392),.6,7),.3); add(t0,souffle(.35,g),.35); rythme(t0+.1,t0+T,.32,.2,.6); z=np.array(m['tics']); mx=max(z.max(),1e-9)
             for f,q in enumerate(z):
                 t=t0+f/30
                 if f/30>T+.1 or q<=0: continue
@@ -46,9 +46,9 @@ def main(nom):
     if ty=='labo':
         MM=D['manches']
         for k,m in enumerate(MM):
-            t0=m['f0']/30; nf=m['nf']; F=np.array(m['force']); F=F/max(F.max(),1e-9); Y=np.array(m['outil']); mat=m['mat']; act=m['act']; add(t0,note(deg(k,392),.6,7),.3); add(t0,souffle(.35,g),.35)
+            t0=m['f0']/30; nf=m['nf']; DI=D['intro']/30; F=np.array(m['force']); F=F/max(F.max(),1e-9); Y=np.array(m['outil']); mat=m['mat']; act=m['act']; add(t0,note(deg(k,392),.6,7),.3); add(t0,souffle(.35,g),.35)
             if m['casse']>0: # la presse force, grince, puis casse
-                c=m['casse']; [add(t0+z,tamb(40+z*14,.14),.12+.2*z/c) for z in np.arange(0,c,.07)]; [add(t0+z,note(g.uniform(900,2200),.25,14,(1,.6,.5)),.12*z/c,g.uniform(-.6,.6)) for z in np.arange(.9,c,.09)]
+                c=m['casse']; [add(t0+z,tamb(40+z*14,.14),.12+.2*z/c) for z in np.arange(DI,c,.07)]; [add(t0+z,note(g.uniform(900,2200),.25,14,(1,.6,.5)),.12*z/c,g.uniform(-.6,.6)) for z in np.arange(c-1.8,c,.09)]
                 add(t0+c,tamb(42,.9),1.3); add(t0+c,souffle(.5,g),1.); [add(t0+c+g.uniform(0,1.1),note(g.uniform(700,3000),.4,11,(1,.7,.5)),.2,g.uniform(-.9,.9)) for _ in range(34)]; [add(t0+c+.45+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7))]; continue
             for f in range(1,nf):
                 a=F[f]; t=t0+f/30; mv=np.abs(Y[f]-Y[f-1]).max()>.0004
@@ -64,8 +64,9 @@ def main(nom):
                     if mat in('ICE','GLASS') and g.random()<.4: add(t,marimba(g.uniform(1500,3600)),.16*a,g.uniform(-.8,.8))
                     if mat in('SAND','SNOW'): add(t,squish(.08,g),.3*a)
             i=int(F.argmax()); add(t0+i/30,tamb(52,.5),.9 if act in(1,3) else .45)
-        z=MM[-1]; rythme(.2,(z['f0'])/30+max(z['casse'],2.)-.2,.27,.19,.5); [add(n/SR-2+i*.1,note(deg(z,392),1.2,4),.26) for i,z in enumerate((0,2,4))]
+        z=MM[-1]; rythme(.2,(z['f0'])/30+max(z['casse'],2.)-.2,.34,.25,.45); [add(n/SR-2+i*.1,note(deg(z,392),1.2,4),.26) for i,z in enumerate((0,2,4))]
     if ty=='survie':
+        z=D['fs']/30; D.update({k:D[k]*z for k in('tg','fin')},ev=[(e[0]*z,*e[1:]) for e in D['ev']],tel=[(e[0]*z,*e[1:]) for e in D['tel']],cas=[c*z for c in D['cas']],el=[c*z for c in D['el']]); [d.update(fin=d['fin']*z) for d in D.get('duels',[])]
         for t,im,x,i,y in D['ev']:
             pr=min(im/9,1)**1.4; add(t,marimba(deg(i,294)),pr*.3,x/5); add(t,clic(g),pr*.22,x/5)
         for t,i,bon in D['tel']: [add(t+k*.05,note(deg(z,523),.25,12),.2) for k,z in enumerate((0,2,4) if bon else (4,2,0))]
@@ -74,13 +75,13 @@ def main(nom):
         [add(t0,note(587,.15,16),.28) for t0 in(.15,.6)]; add(D['tg'],note(1175,.5,7),.35); add(D['tg'],tamb(70),.8)
         if D['mode']=='duel':
             for d in D['duels']:
-                rythme(d['f0']/30+D['tg'],d['fin'],.25,.17,.9); add(d['f0']/30,souffle(.4,g),.4)
+                rythme(d['f0']/30+D['tg'],d['fin'],.29,.2,.9); add(d['f0']/30,souffle(.4,g),.4)
                 [add(d['fin']+k*.09,note(deg(z,392),1.,5),.3) for k,z in enumerate((0,2,3,5))]
         elif D['mode']=='survie':
             t=D['tg']
             for e in sorted(z for z in D['el'] if z>=0):
-                rythme(t,e,.25,.17,.9); t=min(e+1.,D['fin'])
-        else: rythme(D['tg'],D['fin'],.25,.165)
+                rythme(t,e,.29,.2,.9); t=min(e+1.3,D['fin'])
+        else: rythme(D['tg'],D['fin'],.29,.19)
         for e in D['el']:
             if e>=0: add(e,tamb(42,.8),1.1); add(e,souffle(.45,g),.8); [add(e+k*.12,note(z,.4,7),.22) for k,z in enumerate((330,262,196))] if D['mode']=='survie' else None
         ta=D['fin']; [add(ta+i*.11,note(deg(z,392),1.5,3),.36) for i,z in enumerate((0,2,3,5,7,8))]; add(ta,tamb(48,.6),1.)
