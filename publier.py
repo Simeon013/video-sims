@@ -18,10 +18,11 @@ def comptes(): return gql('query($o:OrganizationId!){channels(input:{organizatio
 def envoyer(f):
     b=lambda s:base64.b64encode(s.encode()).decode(); d=open(f,'rb').read()
     a=http('https://uploads.buffer.com/uploads',d,{'Tus-Resumable':'1.0.0','Content-Type':'application/offset+octet-stream','Upload-Length':str(len(d)),'Upload-Metadata':f'filename {b(os.path.basename(f))},organizationId {b(org())}'}); assert a['status']=='ready',a; return a['id']
-TXT=dict(devine=['Guess it before 50%. What was your %?','Be honest, what % did you get it at?','Under 40% = genius. Drop your %','Too easy or too hard? Tell me your %','Only fast eyes get this before 50%'],matiere=['1, 2 or 3? Which one was best?','Pick your favorite: 1, 2 or 3','Which material should be next?','What should we test next? Comment it','Wait for the last one. 1, 2 or 3?'],course=['Marble World Cup, {g}. Did your country make it?','{g}: who did you pick?','{g}. Comment your country before the start','Your country isn\'t in? Comment it for the next cup'])
+TXT=dict(devine=['Can you get 5 out of 5? Comment your score','Nobody gets the last one. Your score?','5 rounds, easy to impossible. How far did you get?','What was your score? Be honest','The last one has no colors. Did you get it?'],matiere=['Which one surprised you the most?','Wait for number 10','10 materials, 1 survivor. Did you guess it?','What should we break next? Comment it','Which material should be next?'],
+ course=['Marble World Cup, {g}. Did your country make it?','{g}. Biggest comeback so far? Who did you pick?','{g}. Comment your country before the start'],survie=['{g}. Last one is out. Did your country survive?','{g}. Every stage, one country is gone. Who did you pick?'],duel=['{g}. One on one, no second chance. Who did you pick?','{g}. Did your country survive the knockouts?'])
 TAG=dict(devine='#guess #quiz #satisfying',matiere='#satisfying #simulation #oddlysatisfying',course='#marblerace #countries #satisfying')
 def texte(nom):
-    t=nom.split('_')[0]; e=json.load(open('episodes.json'))[nom]; return random.Random(nom).choice(TXT[t]).format(g=e.get('groupe','').title())+' '+TAG[t]
+    t=nom.split('_')[0]; e=json.load(open('episodes.json'))[nom]; return random.Random(nom).choice(TXT[e.get('mode',t)]).format(g=e.get('groupe','').title())+' '+TAG[t]
 def publier(nom,heure,essai):
     f=f'sorties/{nom}.mp4'; t=nom.split('_')[0]; tx=texte(nom)
     if essai: print('ESSAI',nom,round(os.path.getsize(f)/1e6,1),'Mo |',tx); return

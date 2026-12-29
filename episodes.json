@@ -216,5 +216,170 @@
     "#5a2433"
    ]
   ]
+ },
+ "devine_0001": {
+  "manches": [
+   [
+    "cactus",
+    "chute",
+    [
+     120,
+     96,
+     235
+    ],
+    "#2b2f5c"
+   ],
+   [
+    "candy",
+    "melange",
+    [
+     240,
+     96,
+     130
+    ],
+    "#4a2358"
+   ],
+   [
+    "cow",
+    "zoom",
+    [
+     60,
+     190,
+     235
+    ],
+    "#1f4a3a"
+   ],
+   [
+    "sailboat",
+    "retourne",
+    [
+     38,
+     176,
+     160
+    ],
+    "#5a2433"
+   ],
+   [
+    "sandwich",
+    "gris",
+    [
+     255,
+     150,
+     80
+    ],
+    "#3b2a6b"
+   ]
+  ],
+  "titre": "5 ROUNDS",
+  "seed": 101
+ },
+ "course_0001": {
+  "mode": "duel",
+  "groupe": "GROUP E",
+  "pays": [
+   "ml",
+   "uy",
+   "tn",
+   "hr",
+   "ve",
+   "mg",
+   "ci",
+   "no"
+  ],
+  "q": 2,
+  "suite": "Next: Group F. Is your country in?",
+  "piste": 101,
+  "modules": 20,
+  "cible": 0,
+  "theme": [
+   "#45d0a0",
+   "#4d8df5",
+   "#ffd05a",
+   "#f77f7f"
+  ]
+ },
+ "matiere_0001": {
+  "manches": [
+   [
+    "cake",
+    "A CAKE",
+    "FOAM",
+    "roller",
+    "#19a8c9",
+    "#3a5bff"
+   ],
+   [
+    "pumpkin",
+    "A PUMPKIN",
+    "ICE",
+    "cannon",
+    "#e8486b",
+    "#19a8c9"
+   ],
+   [
+    "gift",
+    "A GIFT",
+    "SNOW",
+    "grid",
+    "#6a4df5",
+    "#e8486b"
+   ],
+   [
+    "cheese",
+    "CHEESE",
+    "BUTTER",
+    "press",
+    "#22b07d",
+    "#6a4df5"
+   ],
+   [
+    "castle",
+    "A CASTLE",
+    "JELLY",
+    "cannon",
+    "#c44df0",
+    "#22b07d"
+   ],
+   [
+    "robot",
+    "A ROBOT",
+    "RUBBER",
+    "press",
+    "#ff9d2e",
+    "#c44df0"
+   ],
+   [
+    "football",
+    "A FOOTBALL",
+    "GOLD",
+    "roller",
+    "#3a5bff",
+    "#ff9d2e"
+   ],
+   [
+    "christmastree",
+    "A CHRISTMAS TREE",
+    "LAVA",
+    "ball",
+    "#19a8c9",
+    "#3a5bff"
+   ],
+   [
+    "peach",
+    "A PEACH",
+    "SLIME",
+    "cannon",
+    "#e8486b",
+    "#19a8c9"
+   ],
+   [
+    "car",
+    "A CAR",
+    "STEEL",
+    "press",
+    "#6a4df5",
+    "#e8486b"
+   ]
+  ]
  }
 }
