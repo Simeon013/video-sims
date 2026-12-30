@@ -32,16 +32,19 @@ def main(nom):
     if ty=='quiz':
         T=D['T']
         for i,m in enumerate(D['manches']):
-            t0=m['f0']/30; add(t0,note(deg(i*2,392),.6,7),.3); add(t0,souffle(.35,g),.35); rythme(t0+.1,t0+T,.32,.2,.6); z=np.array(m['tics']); mx=max(z.max(),1e-9)
+            t0=m['f0']/30+m['ent']; add(t0,note(deg(i*2,392),.6,7),.3); add(t0,souffle(.35,g),.35); rythme(t0+.1,t0+T,.32,.2,.6); z=np.array(m['tics']); mx=max(z.max(),1e-9)
             for f,q in enumerate(z):
-                t=t0+f/30
-                if f/30>T+.1 or q<=0: continue
+                t=t0-m['ent']+f/30
+                if t<t0 and q>0:
+                    for _ in range(3): add(t+g.uniform(0,.033),marimba(deg(g.integers(0,6),294)),.09,g.uniform(-.9,.9)); add(t,clic(g),.08,g.uniform(-.9,.9))
+                    continue
+                if t-t0>T+.1 or q<=0: continue
                 if m['mode'] in('chute','gris'):
                     for _ in range(int(min(q/mx*5,3)+g.random())): k=int(9*m['pct'][f])+g.integers(0,4); add(t+g.uniform(0,.033),marimba(deg(k,392 if m['mode']=='chute' else 294)),.11,g.uniform(-.9,.9)); add(t+g.uniform(0,.033),clic(g),.05,g.uniform(-.9,.9))
                 elif m['mode']=='zoom': add(t,marimba(deg(int(10*m['pct'][f]),294)),.2)
                 else: add(t,marimba(deg(int(9*m['pct'][f])+g.integers(0,4),392)),.17,g.uniform(-.8,.8)); add(t,blop(300+300*m['pct'][f],.1),.12)
             for k in range(3): add(t0+T-1.2+k*.4,note(784,.12,18),.25)
-            [add(t0+T+k*.08,note(deg(q,392+20*i),1.2,4),.3) for k,q in enumerate((0,2,3,5))]; add(t0+T,tamb(52,.5),.6); add(t0+T+D['rev'],souffle(.6,g),.6)
+            [add(t0+T+k*.08,note(deg(q,392+20*i),1.2,4),.3) for k,q in enumerate((0,2,3,5))]; add(t0+T,tamb(52,.5),.6); ts=t0+T+D['rev']; add(ts,tamb(62,.35),.6); add(ts,souffle(1.5,g),.75); [add(ts+.1+z,clic(g),.16*(1-z/1.5),g.uniform(-.9,.9)) for z in g.uniform(0,1.5,170)]; [add(ts+z*.09,blop(420-z*20,.14),.2,g.uniform(-.6,.6)) for z in range(14)]
         [add(D['fin']+.25+i*.16,note(deg(z,392),1.2,4),.3) for i,z in enumerate((7,5,3,2))]; add(D['fin']+1,note(784,1.3,3),.35)
     if ty=='labo':
         MM=D['manches']

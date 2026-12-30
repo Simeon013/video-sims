@@ -5,7 +5,7 @@ from multiprocessing import Pool
 from PIL import Image, ImageFilter
 G=32; DX=1/G; NX,NY,NZ=68,70,26; FPS=30; SOL=4*DX; ZC=NZ*DX/2; XC=NX*DX/2; HB=.62; RB=.045; PAS=.205
 # mu, lambda, seuil, genre : 0 elastique, 1 plastique, 2 visqueux (seuil = temps), 3 casse en grains
-MAT=dict(JELLY=(75.,190.,9.,0),RUBBER=(210.,320.,9.,0),FOAM=(45.,40.,9.,0),CLAY=(170.,260.,.035,1),BUTTER=(100.,240.,.02,1),WAX=(230.,300.,.022,1),GOLD=(400.,460.,.012,1),HONEY=(60.,220.,.13,2),SLIME=(40.,200.,.45,2),LAVA=(80.,240.,.25,2),WATER=(8.,220.,.004,2),SAND=(170.,230.,.045,3),ICE=(330.,430.,.03,3),SNOW=(100.,130.,.03,3),CHOCOLATE=(230.,300.,.06,3),GLASS=(360.,420.,.017,3))
+MAT=dict(JELLY=(75.,190.,9.,0),RUBBER=(210.,320.,9.,0),FOAM=(45.,40.,9.,0),CLAY=(170.,260.,.035,1),BUTTER=(100.,240.,.02,1),WAX=(230.,300.,.022,1),GOLD=(520.,600.,.1,1),HONEY=(60.,220.,.13,2),SLIME=(40.,200.,.45,2),LAVA=(80.,240.,.25,2),WATER=(8.,220.,.004,2),SAND=(170.,230.,.045,3),ICE=(330.,430.,.03,3),SNOW=(100.,130.,.03,3),CHOCOLATE=(230.,300.,.06,3),GLASS=(360.,420.,.017,3))
 SPECIAL=('STEEL','DIAMOND'); OUTIL=dict(press=0,ball=1,grid=2,cannon=3,roller=4,mixer=5); DUREE=[3.4,2.9,3.9,2.8,3.7,3.9]
 # Chaque manche prend son temps : l'objet presente, l'action a vitesse tranquille, le resultat
 RAL=[1.3,1.25,1.2,1.35,1.2,1.15]; INTRO=54; RESTE=36

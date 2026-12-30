@@ -42,9 +42,9 @@ def course(n,r):
     elif k<10: s=c['qualifies']; p=s[(k-8)*8:(k-8)*8+8]; q=4; titre=f'SEMI-FINAL {k-7}'; suite='Next: Semi-final 2!' if k==8 else 'Next: THE FINAL!'
     else: p=c['demi']; q=1; titre='THE FINAL'; suite='New World Cup starts next. Is your country in?'
     assert len(p)==8,'la course precedente n a pas de resultat'
-    # trois formats a tour de role ; les demies a elimination, la finale en duels
-    mode='duel' if k==10 else 'survie' if k>7 else ('course','survie','duel')[(k+c['numero'])%3]
-    return dict(mode=mode,groupe=titre,pays=p,q=q,suite=suite,piste=n+100,modules=20,cible=dict(course=45,survie=55,duel=0)[mode],theme=r.choice(PISTE))
+    # courses a 8 pays seulement pour l'instant ; les duels (mode 'duel') reviendront plus tard, en plus longs
+    mode='survie' if k>7 else ('course','survie')[(k+c['numero']+1)%2]
+    return dict(mode=mode,groupe=titre,pays=p,q=q,suite=suite,piste=n+100,modules=30,cible=dict(course=62,survie=68,duel=0)[mode],theme=r.choice(PISTE))
 def resultat(nom):
     d=lire(f'data/{nom}.json'); c=E['coupe']; k=c['etape']; assert E['en_cours'].get('course')==nom,'deja enregistre'
     g=[d['pays'][i] for i in d['cl'][:d['q']]]

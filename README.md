@@ -5,7 +5,7 @@ Générateur de vidéos verticales (1080×1920, 30 i/s) : simulation physique en
 | Type | Contenu |
 |---|---|
 | `devine_*` | 5 images à deviner, de facile à impossible : billes qui tombent, cases retournées, image mélangée, zoom, sans couleurs |
-| `course_*` | 8 billes-drapeaux sur un circuit tiré au hasard parmi 20 familles d'obstacles. `mode` : `course` (remontées), `survie` (la dernière est éliminée à chaque étape), `duel` (1 contre 1, des quarts à la finale) |
+| `course_*` | 8 billes-drapeaux sur un circuit tiré au hasard parmi 32 familles d'obstacles, en 5 niveaux. `mode` : `course` (remontées), `survie` (la dernière est éliminée à chaque étape), `duel` (1 contre 1, mis de côté pour l'instant) |
 | `matiere_*` | 10 manches : 10 objets, 10 matières, 6 outils, part de l'objet qui survit et matière mystère à la fin |
 | `gelee` | Blocs de gelée qui s'emboîtent, puis reboucle |
 

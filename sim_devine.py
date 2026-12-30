@@ -54,16 +54,17 @@ def pas(p,q,v,n,peg,rp,ouv,dt,sub,tic):
         for i in range(n):
             v[i]=(p[i]-q[i])/dt*.9985; s=np.sqrt((v[i]**2).sum())
             if s>16: v[i]*=16/s
-T=11.5; REV=2.5; SORT=.55
+# Apres la reponse les portes s'ouvrent et TOUTES les billes tombent ; les suivantes arrivent dans la meme boite (ENT)
+T=11.; REV=2.2; SORT=2.1; ENT=dict(chute=0.,gris=0.,retourne=1.2,melange=1.2,zoom=2.2)
 def grille():
     d=2*R*1.02; h=d*.866; return np.array([(R+.06+i*d+(d/2 if j%2 else 0),R+j*h) for j in range(int((BY-.1)/h)) for i in range(int((BX-.3)/d))])
 def couleurs(p,im):
     a=np.asarray(im); haut=np.percentile(p[:,1],99); return a[np.clip((1-p[:,1]/haut)*780,0,779).astype(int),np.clip(p[:,0]/BX*600,0,599).astype(int)]
 def manche(z):
     """Une devinette : chute (les billes tombent), gris (pareil sans couleurs), retourne (cases retournees), melange (l'image se range), zoom (de tres pres)"""
-    nom,mode,fond,mur,s=z; rng=np.random.default_rng(s); im=sujet(nom,fond); nf=int((T+REV+SORT)*FPS); fz=int((T+REV)*FPS); cam=[]; tics=np.zeros(nf); tc=None
+    nom,mode,fond,mur,s,prem=z; rng=np.random.default_rng(s); im=sujet(nom,fond); nf=int((T+REV+SORT)*FPS); fz=int((T+REV)*FPS); cam=[]; tics=np.zeros(nf); tc=None; ent=ENT[mode]; ne=int(ent*FPS)
     if mode in('chute','gris'):
-        peg=PEG; N=int(BX*BY*.93*.875/(np.pi*R*R)); PRE=1.; p=np.zeros((N,2)); q=p.copy(); v=p.copy(); fr=[]; n=0; tt=[]
+        peg=PEG; N=int(BX*BY*.93*.875/(np.pi*R*R)); PRE=1. if prem else 0.; p=np.zeros((N,2)); q=p.copy(); v=p.copy(); fr=[]; n=0; tt=[]
         for f in range(int(PRE*FPS)+nf):
             t=f/FPS; cible=min(N,int(N*(.012*min(t/.5,1)+.988*min(t/(T+PRE-1.),1)**1.3)))
             while n<cible: p[n]=(rng.uniform(.4,BX-.4),BY+5.2+rng.uniform(0,.6)); v[n]=(rng.uniform(-1,1),-7); n+=1
@@ -78,16 +79,23 @@ def manche(z):
             o=rng.permutation(N); de=rng.permutation(N); t0=.9+(np.argsort(np.argsort(rng.uniform(0,1,N)))/N)**.85*(T-2.1); k=np.clip((t[:,None]-t0[None])/1.2,0,1); e=k*k*(3-2*k); D=g[de]; fr[:,:,:2]=(D[None]+(g-D)[None]*e[:,:,None]); fr[:,:,2]=np.sin(np.pi*e)*1.1; pct=(k>=1).mean(1); tics=np.diff(pct,prepend=0.)*60
         if mode=='zoom':
             A=np.asarray(Image.open(f'sujets/{nom}.png').convert('RGBA').resize((60,60))).astype(float); best=max(((A[y-5:y+6,x-5:x+6,:3].std((0,1)).sum()*(A[y-5:y+6,x-5:x+6,3].min()>200)+rng.uniform(0,9),x,y) for x in range(6,54) for y in range(6,54))); q=np.clip((t-.8)/(T-.8),0,1); cx=BX*(.05+.9*best[1]/60); cy=BY*(1-(.11+.77*best[2]/60)); k=q**1.5; cam=[[cx+(5-cx)*a**.8,cy+(7.7-cy)*a**.8,9*(57.5/9)**a] for a in k]; pct=q; tics=(np.arange(nf)%4==0)*1.*(t<T)
-        dt=np.maximum(t-(T+REV),0); fr[:,:,1]-=(dt[:,None]*rng.uniform(4,9,N)[None]+30*dt[:,None]**2)
+        # la boite se vide avec la vraie physique
+        p=fr[fz-1,:,:2].astype(float); q=p.copy(); v=rng.normal(0,.3,(N,2)); tic=np.zeros(1)
+        for f in range(fz,nf): pas(p,q,v,N,PEG[:0],.17,True,1/FPS/SUB,SUB,tic); fr[f,:,:2]=p; fr[f,:,2]=0
+        # et elle s'est remplie en pluie, billes blanches ou melangees
+        g0=fr[0,:,:2]; u=np.arange(ne)/FPS; d0=g0[:,1]/BY*.42+rng.uniform(0,.12,N); h=np.maximum(BY+7-g0[:,1],0); k=np.clip((u[:,None]-d0[None])/.55,0,1); e=np.zeros((ne,N,3),np.float32); e[:,:,0]=g0[None,:,0]; e[:,:,1]=g0[None,:,1]+h[None]*(1-k**2); fr=np.concatenate([e,fr])
+        pct=np.r_[np.zeros(ne),pct]; tics=np.r_[np.diff((k>=1).mean(1),prepend=0.)*40,tics]
+        if mode=='zoom':
+            tc=rng.uniform(-.1,.6,N); a=np.clip((u-1.15)/(ent-1.2),0,1); a=a*a*(3-2*a); c0=np.array([5,7.7,57.5]); c1=np.array(cam[0]); cam=[[*(c0[:2]+(c1[:2]-c0[:2])*x**.6),57.5*(c1[2]/57.5)**x] for x in a]+cam
     if mode=='gris': tc=np.full(N,T+.15)
-    pct=np.where(np.arange(nf)>=int(T*FPS),1.,np.minimum(pct,.99)); print(nom,mode,N,flush=True)
-    return fr.astype(np.float32),dict(nom=nom,mode=mode,mur=mur,nb=N,nf=nf,col=col.tolist(),tc=None if tc is None else np.round(tc,3).tolist(),pct=np.round(pct,3).tolist(),tics=tics.tolist(),cam=np.round(cam,3).tolist())
+    nf+=ne; pct=np.where(np.arange(nf)>=ne+int(T*FPS),1.,np.minimum(pct,.99)); print(nom,mode,N,flush=True)
+    return fr.astype(np.float32),dict(nom=nom,mode=mode,mur=mur,nb=N,nf=nf,ent=ent,col=col.tolist(),tc=None if tc is None else np.round(tc,3).tolist(),pct=np.round(pct,3).tolist(),tics=tics.tolist(),cam=np.round(cam,3).tolist())
 PEG=np.array([(x+(.62 if j%2 else 0),BY+1.5+j*1.0) for j in range(3) for x in np.arange(.62,BX,1.24)]); PEG=PEG[PEG[:,0]<BX-.3]
 def main(cle,manches,titre,seed=1):
     """manches : liste de [dessin, mode, couleur du fond, couleur du mur]"""
-    with Pool(4) as p: L=p.map(manche,[(*m[:4],seed*10+i) for i,m in enumerate(manches)],chunksize=1)
+    with Pool(4) as p: L=p.map(manche,[(*m[:4],seed*10+i,i==0) for i,m in enumerate(manches)],chunksize=1)
     M=[]; deb=0; f0=0
     with open(f'data/{cle}.bin','wb') as h:
         for (fr,m),z in zip(L,manches): fr.tofile(h); M.append(dict(m,deb=deb,f0=f0,rep=NOMS.get(m['nom'],m['nom']).upper())); deb+=fr.size; f0+=m['nf']
-    n=f0+int(3.2*FPS); json.dump(dict(type='quiz',n=n,manches=M,titre=titre,R=R,BX=BX,BY=BY,peg=PEG.tolist(),rp=.17,T=T,rev=REV,fin=f0/FPS,duree=n/FPS),open(f'data/{cle}.json','w')); print(cle,round(n/FPS,1),'s')
+    n=f0+int(3.2*FPS); json.dump(dict(type='quiz',n=n,manches=M,titre=titre,R=R,BX=BX,BY=BY,peg=PEG.tolist(),rp=.17,T=T,rev=REV,sort=SORT,fin=f0/FPS,duree=n/FPS),open(f'data/{cle}.json','w')); print(cle,round(n/FPS,1),'s')
 if __name__=='__main__': main(sys.argv[1],**json.load(open('episodes.json'))[sys.argv[1]])

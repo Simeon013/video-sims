@@ -274,7 +274,7 @@
   "seed": 101
  },
  "course_0001": {
-  "mode": "duel",
+  "mode": "course",
   "groupe": "GROUP E",
   "pays": [
    "ml",
@@ -288,9 +288,9 @@
   ],
   "q": 2,
   "suite": "Next: Group F. Is your country in?",
-  "piste": 101,
-  "modules": 20,
-  "cible": 0,
+  "piste": 611,
+  "modules": 30,
+  "cible": 62,
   "theme": [
    "#45d0a0",
    "#4d8df5",

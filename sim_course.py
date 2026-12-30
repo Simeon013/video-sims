@@ -1,4 +1,4 @@
-# Course de billes, 20 familles d'obstacles tirees au hasard. Trois formats :
+# Course de billes, 32 familles d'obstacles tirees au hasard. Trois formats :
 #   course : personne n'est elimine, on cherche les remontees ; survie : la derniere saute a chaque etape ; duel : 1 contre 1, des quarts a la finale
 from banque import PAYS
 import numpy as np, json, sys
@@ -74,16 +74,63 @@ def m_couloirs(t,y,r,c):
 def m_presse(t,y,r,c):
     for j in range(3): t.seg(-6.6,y-.5-j*1.9,-1.6,y-1.5-j*1.9,1,1.5,2.4,j*2.,col=6); t.seg(6.6,y-.5-j*1.9,1.6,y-1.5-j*1.9,1,-1.5,2.4,j*2.,col=6)
     return y-6.2
-MODS=[m_zig,m_plots,m_duo,m_goulot,m_rebonds,m_roue,m_tapis,m_trampo,m_navettes,m_pendules,m_trappe,m_bonbons,m_vent,m_miel,m_portails,m_orbites,m_bascules,m_flippers,m_couloirs,m_presse]
+def m_escalier(t,y,r,c):
+    for j in range(5): t.seg((-X+j*1.62)*c,y-.4-j*.8,(-X+j*1.62+1.25)*c,y-.62-j*.8,e=.6,col=4)
+    t.rond(-2.9*c,y-3.9,.5,1.1); return y-5.
+def m_sablier(t,y,r,c):
+    for q in(0,3.7): t.seg(-X,y-q,-1.05,y-q-2.1); t.seg(X,y-q,1.05,y-q-2.1)
+    t.rond(-2.6,y-3.4,.4,1.); t.rond(2.6,y-3.4,.4,1.); t.croix(0,y-7.4,1.4,3.4*c); return y-9.
+def m_moulins(t,y,r,c):
+    for a in(-3.3,0,3.3): t.croix(a,y-1.5,1.1,3.4*c,a); c=-c
+    for a in(-1.65,1.65): t.croix(a,y-4.1,1.1,3.4*c,a); c=-c
+    return y-5.7
+def m_rideau(t,y,r,c):
+    for j,a in enumerate((-4,-2,0,2,4)): t.seg(a,y-.2,a,y-2.6,5,.7,3.,j*.9,col=5)
+    for j,a in enumerate((-3,-1,1,3)): t.seg(a,y-3.4,a,y-5.6,5,.7,3.,j*.9+2,col=5)
+    return y-6.
+def m_pistons(t,y,r,c):
+    for j in range(3): [t.rond(a,y-.9-j*2.1,.6,.95,1,1.5,2.3,j*2.1+(a>0)*np.pi) for a in(-2.6,2.6)]; t.rond(0,y-1.9-j*2.1,.25,.6) if j<2 else None
+    return y-6.2
+def m_ascenseurs(t,y,r,c):
+    for j,a in enumerate((-3,0,3)): t.seg(a-.85,y-2.6+.22*c,a+.85,y-2.6-.22*c,2,1.7,2.1,j*1.6,col=2); c=-c
+    return y-5.2
+def m_granderoue(t,y,r,c):
+    for j in range(6): t.rond(0,y-3.6,.42,.7,2,2.85,1.5*c,j*np.pi/3)
+    t.croix(0,y-3.6,1.5,-3*c); return y-7.3
+def m_losanges(t,y,r,c):
+    for a,b in((-2.5,1.3),(2.5,1.3),(0,3.7)):
+        for u,v in((1,1),(1,-1),(-1,1),(-1,-1)): t.seg(a,y-b+.95*v,a+1.05*u,y-b,e=.55,col=3)
+    return y-5.2
+def m_toboggan(t,y,r,c):
+    for _ in range(2):
+        h=[((-X+7.2*k)*c,y-3.1*k**.62) for k in np.linspace(0,1,8)]; [t.seg(*a,*b,col=4) for a,b in zip(h,h[1:])]; y-=3.4; c=-c
+    return y-.6
+def m_turbo(t,y,r,c):
+    for a in(-3.3,0,3.3): t.zone(a-.8,y-3,a+.8,y,-26,0,2)
+    for a in(-3.3,0,3.3): t.rond(a,y-4.1,.55,1.15)
+    for a in(-4.6,-1.65,1.65,4.6): t.rond(a,y-5.3,.3,.8)
+    return y-6.2
+def m_vortex(t,y,r,c):
+    for j in range(4): t.rond(0,y-3.4,.34,.8,2,1.35,2.6*c,j*np.pi/2)
+    for j in range(7): t.rond(0,y-3.4,.3,.8,2,3.05,-1.3*c,j*2*np.pi/7)
+    return y-7.
+def m_foret(t,y,r,c):
+    L=[]
+    for _ in range(400):
+        q=r.uniform(.2,.6); a,b=r.uniform(-4.1,4.1),r.uniform(.7,6.3)
+        if all(np.hypot(a-u,b-v)>q+w+1.12 for u,v,w in L) and 5-abs(a)-q>1.08: L.append((a,b,q)); t.rond(a,y-b,q,.75)
+    return y-6.8
+MODS=[m_escalier,m_sablier,m_moulins,m_rideau,m_pistons,m_ascenseurs,m_granderoue,m_losanges,m_toboggan,m_turbo,m_vortex,m_foret,m_zig,m_plots,m_duo,m_goulot,m_rebonds,m_roue,m_tapis,m_trampo,m_navettes,m_pendules,m_trappe,m_bonbons,m_vent,m_miel,m_portails,m_orbites,m_bascules,m_flippers,m_couloirs,m_presse]
 def piste(graine,parts):
-    """Aucun obstacle ne revient tant que les 20 ne sont pas passes"""
-    r=np.random.default_rng(graine); t=T(); y=-2.6; lig=[]; sac=[]; noms=[]
+    """Aucun obstacle ne revient tant que les 32 ne sont pas passes"""
+    r=np.random.default_rng(graine); t=T(); y=-2.6; lig=[]; sac=[]; noms=[]; niv=[]; N=sum(parts)//5 if len(parts)==1 else 99
     for m in parts:
-        for _ in range(m):
+        for z in range(m):
+            if z and z%N==0: niv.append(y-.9); y-=1.9 # un nouveau niveau
             if not sac: sac=[int(k) for k in r.permutation(len(MODS))]
             k=sac.pop(); noms.append(MODS[k].__name__[2:]); y=MODS[k](t,y,r,int(r.choice([-1,1])))-.5
         lig.append(y); y-=PEN+1.
-    f=lambda L,n:np.array(L or [(999.,)*n],float); return f(t.S,11),f(t.C,9),f(t.Z,9),f(t.P,6),np.array(lig),noms
+    f=lambda L,n:np.array(L or [(999.,)*n],float); return f(t.S,11),f(t.C,9),f(t.Z,9),f(t.P,6),np.array(lig),noms,niv
 @njit(cache=True,fastmath=True)
 def pose(s,t):
     x1,y1,x2,y2,m,amp,w,ph=s[0],s[1],s[2],s[3],s[4],s[5],s[6],s[7]
@@ -188,10 +235,10 @@ def course(p,v,S,C,Z,P,lig,nf,garde,t0,gy0,survie,q0):
         if fin>0 and t0+f/FPS>fin+(3.6 if t0==0 else 1.5): return out[:f],imps[:f],el,cas,tel[:f],pas,ouv,ch,fin
     return out,imps,el,cas,tel,pas,ouv,ch,-1.
 EP=json.load(open('episodes.json'))[sys.argv[1]]; Q=EP.get('q',2); MODE=EP.get('mode','course')
-PARTS=dict(course=[EP.get('modules',20)],survie=[3]*(8-Q),duel=[2]*6+[4])[MODE]; S,C,Z,P,LIG,NOMS=piste(EP['piste'],PARTS)
+PARTS=dict(course=[EP.get('modules',30)],survie=[24//(8-Q)+(i>=(8-Q)-24%(8-Q)) for i in range(8-Q)],duel=[2]*6+[4])[MODE]; S,C,Z,P,LIG,NOMS,NIV=piste(EP['piste'],PARTS)
 def depart(r,n,y): x=np.linspace(-3.9,3.9,n)[r.permutation(n)] if n>2 else np.array([-1.6,1.6])[r.permutation(2)]*r.uniform(.6,1.8); return np.stack([x,y+r.uniform(.6,3.2,n)],1),np.stack([r.uniform(-1,1,n),np.full(n,-2.)],1)
 def essai(s):
-    r=np.random.default_rng(s); p,v=depart(r,8,0.); return course(p,v,S,C,Z,P,LIG,90*FPS,.45,0.,-1.6,MODE=='survie',Q)
+    r=np.random.default_rng(s); p,v=depart(r,8,0.); return course(p,v,S,C,Z,P,LIG,125*FPS,.45,0.,-1.6,MODE=='survie',Q)
 def note(s):
     # le choix se fait sur le suspense, jamais sur le pays gagnant
     o,_,el,_,_,pas,ouv,ch,fin=essai(s)
@@ -205,7 +252,7 @@ def note(s):
     for e in range(len(LIG)):
         k=int(np.argmax((el>=0)&(np.abs(el+1-ouv[e])<.02))); ecart=o[min(int(ch[e]*FPS),len(o)-1),k,1]-LIG[e]; serre+=1/(1+max(ecart,0)*.8)
         q=o[int(deb[e]*FPS):int(ch[e]*FPS):4,:,1].copy(); q[:,(el>=0)&(el<deb[e]+.01)]=-1e9; ch2+=(np.diff(q.argmax(1))!=0).sum()
-    return serre*3+min(ch2,30)*.12-abs(fin-EP['cible'])*.25-max(0,dur.max()-13)*1.5,s,fin,serre/len(LIG)
+    return serre*3+min(ch2,30)*.12-abs(fin-EP['cible'])*.25-max(0,dur.max()-17)*1.5,s,fin,serre/len(LIG)
 def joue(z):
     k,s,t0=z; a=LIG[k-1]-PEN if k else -1.6; r=np.random.default_rng(s*7+k); p,v=depart(r,2,a-.4 if k else 0.); return course(p,v,S,C,Z,P,LIG[k:k+1],24*FPS,.45,t0,a,True,1)
 def noted(z):
@@ -232,4 +279,4 @@ if __name__=='__main__':
             tel=[(f/FPS,int(i),float(tl[f,i]-1)) for f in range(len(o)) for i in range(8) if tl[f,i]>0]; D=dict(ouv=ouv.tolist(),ch=ch.tolist(),pas=pas[0].tolist())
     nf=len(o); print(nom,MODE,'longueur',round(-LIG[-1]),'choisi',[round(float(z),2) for z in b],[EP['pays'][i] for i in cl[:Q]],round(nf/VID,1),'s |',*NOMS,flush=True); o.astype(np.float32).tofile(f'data/{nom}.bin')
     ev=[(f/FPS,float(imps[f,i]),float(o[f,i,0]),i,float(o[f,i,1])) for f in range(1,nf) for i in range(8) if o[f,i,1]<500 and (el[i]<0 or f/FPS<el[i]) and imps[f,i]>2.2 and imps[f-1,i]<2.2]
-    json.dump(dict(type='survie',mode=MODE,fs=FPS,n=nf,R=R,X=X,S=S.tolist(),C=C.tolist(),Z=Z.tolist(),P=P.tolist(),lig=LIG.tolist(),pen=PEN,el=el.tolist(),cas=cas.tolist(),tel=tel,fin=float(fin),pays=EP['pays'],noms=[PAYS[z] for z in EP['pays']],cl=cl,q=Q,tg=TG,ev=ev,duree=nf/VID,groupe=EP['groupe'],suite=EP['suite'],theme=EP['theme'],**D),open(f'data/{nom}.json','w'))
+    json.dump(dict(type='survie',mode=MODE,fs=FPS,n=nf,R=R,X=X,S=S.tolist(),C=C.tolist(),Z=Z.tolist(),P=P.tolist(),lig=LIG.tolist(),niv=NIV,pen=PEN,el=el.tolist(),cas=cas.tolist(),tel=tel,fin=float(fin),pays=EP['pays'],noms=[PAYS[z] for z in EP['pays']],cl=cl,q=Q,tg=TG,ev=ev,duree=nf/VID,groupe=EP['groupe'],suite=EP['suite'],theme=EP['theme'],**D),open(f'data/{nom}.json','w'))
