@@ -6,7 +6,7 @@ set -uo pipefail
 cd "$(dirname "$0")"; mkdir -p sorties data images
 L=$(python3 planifier.py) || exit 1; echo "Episodes : $L"
 npx esbuild videos.js --bundle --outfile=dist.js --log-level=error || exit 1
-simuler(){ case $1 in devine*) s=sim_devine.py;; course*) s=sim_course.py;; arene*) a=$(python3 -c "import json;print(json.load(open('episodes.json'))['$1']['arene'])"); [ $a = chateaux ] && { node sim_chateaux.mjs $1 && python3 son.py $1; return; }; s=sim_$a.py;; esac; python3 $s $1 && python3 son.py $1; }
+simuler(){ case $1 in devine*) s=sim_devine.py;; course*) s=sim_course.py;; arene*) a=$(python3 -c "import json;print(json.load(open('episodes.json'))['$1']['arene'])"); [ -f sim_$a.mjs ] && { node sim_$a.mjs $1 && python3 son.py $1; return; }; s=sim_$a.py;; esac; python3 $s $1 && python3 son.py $1; }
 for n in $L; do simuler $n || echo "ECHEC simulation $n"; done
 echo $L | tr ' ' '\n' | xargs -P 3 -I{} sh -c './un.sh {} >sorties/{}.log 2>&1 || echo "ECHEC rendu {}"'
 i=0; ko=0

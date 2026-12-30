@@ -76,6 +76,28 @@ def main(nom):
         for m in D['mort']:
             if m>=0: [add(m/30+i*.13,note(z,.4,6),.3) for i,z in enumerate((392,330,262,196))]
         [add(D['fin']/30+.7+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7,8))]
+    if ty=='plateau':
+        rythme(D['deb'],D['fin']/30,.36,.2,.55)
+        for i in range(4): add(.35+i*.5,note(deg(i,392),.5,7),.25)
+        vu={}
+        for f,typ,d,X,k in D['hits']:
+            t=f/30+g.uniform(0,.03); p=X/9
+            if typ==2: add(t,tamb(46,.8),1.1); add(t,souffle(.5,g),.9)
+            if typ==3: add(t,tamb(38,1.),1.3); add(t,souffle(.9,g),1.); [add(t+i*.05,clic(g),.35,g.uniform(-.8,.8)) for i in range(8)]
+            if typ==0: add(t,blop(260,.3),.7,p); add(t+.02,souffle(.35,g),.9,p); [add(t+.05+g.uniform(0,.25),blop(g.uniform(500,1100),.08),.12,p) for _ in range(5)]
+            if typ==1:
+                if vu.get(f,0)>=3: continue
+                vu[f]=vu.get(f,0)+1; v=min(d/7,1); add(t,marimba((262,294,330,392)[k]*(1 if d<4 else 2)),.4*v,p); add(t,clic(g),.25*v,p)
+        for f0,X,Z,b_,pr,k in D['obj']:
+            add(f0/30,note(1319,.25,14),.13)
+            if pr<0: continue
+            t=pr/30
+            if b_ in(0,2): [add(t+i*.06,note(deg(z,523),.3,9),.24) for i,z in enumerate((0,2,4,5))]
+            if b_==3: [add(t+i*.05,note(2400-i*170,.3,10),.12) for i in range(6)]
+        for T in D['chutes']: [add(T-3+i,note(784,.14,16),.32) for i in range(3)]
+        for m in D['mort']:
+            if m>=0: [add(m/30+.25+i*.13,note(z,.4,6),.3) for i,z in enumerate((392,330,262,196))]
+        [add(D['fin']/30+.7+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7,8))]
     if ty=='couleurs':
         der=-1; ec=sorted(z for z in D['mort'] if z>=0); t1=D['deb']
         for z in ec: rythme(t1,z/30,.31,.2,.8); t1=z/30+.6; add(z/30,tamb(42,.9),1.1); add(z/30,souffle(.7,g),1.); [add(z/30-3+i,note(784+110*i,.12,18),.3) for i in range(3)]

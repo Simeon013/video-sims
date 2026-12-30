@@ -6,7 +6,7 @@ Générateur de vidéos verticales (1080×1920, 30 i/s) : simulation physique en
 |---|---|
 | `devine_*` | 5 images à deviner, de facile à impossible : billes qui tombent, cases retournées, image mélangée, zoom, sans couleurs |
 | `course_*` | 8 billes-drapeaux sur un circuit tiré au hasard parmi 32 familles d'obstacles, en 5 niveaux. `mode` : `course` (remontées), `survie` (la dernière est éliminée à chaque étape), `duel` (1 contre 1, mis de côté pour l'instant) |
-| `arene_*` | « Choisis ta couleur » : 4 couleurs s'affrontent, l'arène change à chaque vidéo. `chateaux` (canons et rois, moteur physique Rapier) et `couleurs` (mur de cubes, bonus et malus) |
+| `arene_*` | « Choisis ta couleur » : 4 couleurs s'affrontent, l'arène change à chaque vidéo. `chateaux` (canons et rois, moteur physique Rapier) et `couleurs` (mur de cubes, bonus et malus), `plateau` (plateau qui penche et perd ses bords) |
 | `gelee` | Blocs de gelée qui s'emboîtent, puis reboucle |
 
 ## Utilisation

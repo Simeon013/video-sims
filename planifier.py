@@ -34,7 +34,7 @@ def matiere(n,r):
         # le caoutchouc et la mousse ne passent pas la grille
         ok=[a for a in('press','ball','grid','cannon','roller','mixer') if a!=av and not(a=='grid' and m in('RUBBER','FOAM','GOLD'))]; av='press' if i==9 else r.choice(ok); c=CLAIR[(i*3+n)%7]; M.append([o,ARTICLE[o],m,av,c,CLAIR[(i*3+n+4)%7]])
     return dict(manches=M)
-ARENES=['chateaux','couleurs'] # les prochaines arenes s'ajoutent ici
+ARENES=['chateaux','couleurs','plateau'] # les prochaines arenes s'ajoutent ici
 def arene(n,r):
     # la troisieme chaine : quatre couleurs s'affrontent, l'arene change a chaque video
     return dict(arene=ARENES[(n-1)%len(ARENES)],graine=n,victoires=E.setdefault('victoires',[0,0,0,0]))
