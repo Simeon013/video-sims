@@ -381,5 +381,15 @@
     "#e8486b"
    ]
   ]
+ },
+ "arene_0001": {
+  "arene": "chateaux",
+  "graine": 1,
+  "victoires": [
+   0,
+   0,
+   0,
+   0
+  ]
  }
 }

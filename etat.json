@@ -3,7 +3,7 @@
   "devine": 1,
   "course": 1,
   "matiere": 1,
-  "arene": 0
+  "arene": 1
  },
  "vus": {
   "devine": [
@@ -43,7 +43,8 @@
  },
  "en_cours": {
   "devine": "devine_0001",
-  "course": "course_0001"
+  "course": "course_0001",
+  "arene": "arene_0001"
  },
  "palmares": [],
  "coupe": {
