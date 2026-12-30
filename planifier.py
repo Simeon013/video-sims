@@ -34,6 +34,10 @@ def matiere(n,r):
         # le caoutchouc et la mousse ne passent pas la grille
         ok=[a for a in('press','ball','grid','cannon','roller','mixer') if a!=av and not(a=='grid' and m in('RUBBER','FOAM','GOLD'))]; av='press' if i==9 else r.choice(ok); c=CLAIR[(i*3+n)%7]; M.append([o,ARTICLE[o],m,av,c,CLAIR[(i*3+n+4)%7]])
     return dict(manches=M)
+ARENES=['chateaux','couleurs'] # les prochaines arenes s'ajoutent ici
+def arene(n,r):
+    # la troisieme chaine : quatre couleurs s'affrontent, l'arene change a chaque video
+    return dict(arene=ARENES[(n-1)%len(ARENES)],graine=n,victoires=E.setdefault('victoires',[0,0,0,0]))
 def course(n,r):
     c=E['coupe']; k=c['etape'] # 0-7 groupes, 8-9 demi-finales, 10 finale
     if k==0 and not c['groupes']:
@@ -57,11 +61,14 @@ def resultat(nom):
 if len(sys.argv)>2 and sys.argv[1]=='--publie':
     t=sys.argv[2].split('_')[0]
     if t=='course': resultat(sys.argv[2])
+    elif t=='arene':
+        assert E['en_cours'].get('arene')==sys.argv[2],'deja enregistre'
+        E['victoires'][lire(f'data/{sys.argv[2]}.json')['mort'].index(-1)]+=1; E['en_cours'].pop('arene')
     else: E['en_cours'].pop(t,None)
 else:
     r=random.Random(); L=[]
-    for t,f in(('devine',devine),('course',course),('matiere',matiere)):
+    for t,f in(('devine',devine),('course',course),('arene',arene)):
         if t in E['en_cours']: L.append(E['en_cours'][t]); continue
-        E['numero'][t]+=1; n=E['numero'][t]; cle=f'{t}_{n:04d}'; EP[cle]=f(n,r); E['en_cours'][t]=cle; L.append(cle)
+        E['numero'][t]=E['numero'].get(t,0)+1; n=E['numero'][t]; cle=f'{t}_{n:04d}'; EP[cle]=f(n,r); E['en_cours'][t]=cle; L.append(cle)
     ecrire('episodes.json',EP); print(*L)
 ecrire('etat.json',E)

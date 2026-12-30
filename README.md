@@ -6,7 +6,7 @@ Générateur de vidéos verticales (1080×1920, 30 i/s) : simulation physique en
 |---|---|
 | `devine_*` | 5 images à deviner, de facile à impossible : billes qui tombent, cases retournées, image mélangée, zoom, sans couleurs |
 | `course_*` | 8 billes-drapeaux sur un circuit tiré au hasard parmi 32 familles d'obstacles, en 5 niveaux. `mode` : `course` (remontées), `survie` (la dernière est éliminée à chaque étape), `duel` (1 contre 1, mis de côté pour l'instant) |
-| `matiere_*` | 10 manches : 10 objets, 10 matières, 6 outils, part de l'objet qui survit et matière mystère à la fin |
+| `arene_*` | « Choisis ta couleur » : 4 couleurs s'affrontent, l'arène change à chaque vidéo. `chateaux` (canons et rois, moteur physique Rapier) et `couleurs` (mur de cubes, bonus et malus) |
 | `gelee` | Blocs de gelée qui s'emboîtent, puis reboucle |
 
 ## Utilisation
@@ -42,7 +42,8 @@ Tout se décrit dans `episodes.json`.
 
 - **Devinette** : 5 `manches`, chacune `[dessin, révélation, couleur du fond, couleur du mur]`. Le dessin est un PNG transparent de `sujets/` ; révélations : `chute`, `retourne`, `melange`, `zoom`, `gris`.
 - **Course** : `mode`, 8 `pays` (codes à 2 lettres, noms dans `banque.py`), `q` qualifiés, numéro de `piste` (chaque numéro donne un autre circuit), `cible` pour la durée visée. La course retenue parmi 500 est la plus serrée ou la plus belle remontée ; le pays gagnant n'entre pas dans le choix.
-- **Matières** : 10 `manches`, chacune `[objet, nom affiché, matière, outil, fond, socle]`. Matières et outils : `MAT`, `SPECIAL` et `OUTIL` dans `sim_matiere.py`.
+- **Arène** : `arene`, `graine` (numéro de l'épisode, donne d'autres parties) et `victoires` de rouge, bleu, jaune, vert. La partie retenue est la plus serrée parmi 400 (châteaux) ou 3000 (cubes). Nouvelle arène : l'ajouter à `ARENES` dans `planifier.py`.
+- **Matières** (format abandonné) : code gardé, plus produit.
 
 ## Images
 

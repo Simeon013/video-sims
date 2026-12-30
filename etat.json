@@ -2,7 +2,8 @@
  "numero": {
   "devine": 1,
   "course": 1,
-  "matiere": 1
+  "matiere": 1,
+  "arene": 0
  },
  "vus": {
   "devine": [
@@ -38,13 +39,11 @@
  },
  "demandes": {
   "devine": [],
-  "course": [],
-  "matiere": []
+  "course": []
  },
  "en_cours": {
   "devine": "devine_0001",
-  "course": "course_0001",
-  "matiere": "matiere_0001"
+  "course": "course_0001"
  },
  "palmares": [],
  "coupe": {
@@ -143,5 +142,11 @@
    "sn"
   ],
   "demi": []
- }
+ },
+ "victoires": [
+  0,
+  0,
+  0,
+  0
+ ]
 }

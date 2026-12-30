@@ -58,6 +58,24 @@ def main(nom):
             z=D['T']-i
             if D['lib']<0 or z<D['lib']: add(z,note(988,.09,30),.2)
         if D['lib']>=0: [add(D['lib']+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7,8))]
+    if ty=='chateaux':
+        rythme(D['deb'],D['fin']/30,.36,.22,.5)
+        for i in range(4): add(.35+i*.5,note(deg(i,392),.5,7),.25)
+        for f0,ft,k,c,ty_ in D['tirs']:
+            t=ft/30; nc=6
+            for i in range(nc): add(f0/30+(ft-f0)/30*(i/nc)**.8,clic(g),.16); add(f0/30+(ft-f0)/30*(i/nc)**.8,note(520+i*45,.06,40),.07)
+            if ty_: [add(f0/30+.1+i*.07,note(deg(z,523) if ty_<4 else 370-60*i,.3,9),.2) for i,z in enumerate((0,2,4))]
+            add(t,tamb(48,.45),1.); add(t,souffle(.28,g),.8); add(t,blop(170,.2),.4)
+        vu={}
+        for f,typ,d,X,k in D['ch']:
+            if typ==2: add(f/30,tamb(40,.9),1.3); add(f/30,souffle(.8,g),1.3); continue
+            if vu.get(f,0)>=4: continue
+            vu[f]=vu.get(f,0)+1; v=min(d/12,1); t=f/30+g.uniform(0,.03)
+            if typ: add(t,tamb(85,.25),.7*v); add(t,clic(g),.3*v,X/8)
+            else: add(t,marimba(g.choice((147,165,196,220,247))),.3*v,X/8); add(t,clic(g),.22*v,X/8)
+        for m in D['mort']:
+            if m>=0: [add(m/30+i*.13,note(z,.4,6),.3) for i,z in enumerate((392,330,262,196))]
+        [add(D['fin']/30+.7+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7,8))]
     if ty=='couleurs':
         der=-1; ec=sorted(z for z in D['mort'] if z>=0); t1=D['deb']
         for z in ec: rythme(t1,z/30,.31,.2,.8); t1=z/30+.6; add(z/30,tamb(42,.9),1.1); add(z/30,souffle(.7,g),1.); [add(z/30-3+i,note(784+110*i,.12,18),.3) for i in range(3)]

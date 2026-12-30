@@ -1,7 +1,7 @@
 # Envoie une video sur les comptes via Buffer.
 #   python3 publier.py --comptes                      liste les comptes connectes
 #   python3 publier.py devine_0004 [--heure 2027-01-02T17:00:00Z] [--essai]
-# comptes.json : {"devine":["id_du_compte", ...], "course":[...], "matiere":[...]}
+# comptes.json : {"devine":["id_du_compte", ...], "course":[...], "arene":[...]}
 # La cle n'est jamais dans le code : le proxy de l'environnement l'ajoute aux requetes.
 import json, os, sys, base64, random, argparse, urllib.request, urllib.error
 CLE=os.environ.get('BUFFER_API_KEY','cle-ajoutee-par-le-proxy')
@@ -18,9 +18,9 @@ def comptes(): return gql('query($o:OrganizationId!){channels(input:{organizatio
 def envoyer(f):
     b=lambda s:base64.b64encode(s.encode()).decode(); d=open(f,'rb').read()
     a=http('https://uploads.buffer.com/uploads',d,{'Tus-Resumable':'1.0.0','Content-Type':'application/offset+octet-stream','Upload-Length':str(len(d)),'Upload-Metadata':f'filename {b(os.path.basename(f))},organizationId {b(org())}'}); assert a['status']=='ready',a; return a['id']
-TXT=dict(devine=['Can you get 5 out of 5? Comment your score','Nobody gets the last one. Your score?','5 rounds, easy to impossible. How far did you get?','What was your score? Be honest','The last one has no colors. Did you get it?'],matiere=['Which one surprised you the most?','Wait for number 10','10 materials, 1 survivor. Did you guess it?','What should we break next? Comment it','Which material should be next?'],
+TXT=dict(devine=['Can you get 5 out of 5? Comment your score','Nobody gets the last one. Your score?','5 rounds, easy to impossible. How far did you get?','What was your score? Be honest','The last one has no colors. Did you get it?'],arene=['Which color did you pick? Be honest','Did your color win?','Red, blue, yellow or green? Pick before it starts','Pick a color and stay loyal. Who is yours?','Your color won or lost? Tell us','Which color should win next time?'],
  course=['Marble World Cup, {g}. Did your country make it?','{g}. Biggest comeback so far? Who did you pick?','{g}. Comment your country before the start'],survie=['{g}. Last one is out. Did your country survive?','{g}. Every stage, one country is gone. Who did you pick?'],duel=['{g}. One on one, no second chance. Who did you pick?','{g}. Did your country survive the knockouts?'])
-TAG=dict(devine='#guess #quiz #satisfying',matiere='#satisfying #simulation #oddlysatisfying',course='#marblerace #countries #satisfying')
+TAG=dict(devine='#guess #quiz #satisfying',arene='#pickacolor #satisfying #simulation',course='#marblerace #countries #satisfying')
 def texte(nom):
     t=nom.split('_')[0]; e=json.load(open('episodes.json'))[nom]; return random.Random(nom).choice(TXT[e.get('mode',t)]).format(g=e.get('groupe','').title())+' '+TAG[t]
 def publier(nom,heure,essai):

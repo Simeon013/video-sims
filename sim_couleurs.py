@@ -87,7 +87,9 @@ def note(z):
     for t in np.sort(m)[1:]: a=np.sort(N[int(t)-1,:4]); a=a[a>0]; se+=1/(1+(a[1]-a[0])*.2) # echeances serrees
     pris=len({int(b) for b,o in zip(it[:,2],it[:,3]) if o>=0}); return se*3+(1-q[:,g].min()/70)*5+min(ld,7)*.5+pris*.6,z[0],round(q[:,g].min()/2.8)
 def main(cle,v0=7.,v1=13.):
-    with Pool(4) as p: b=max(p.map(note,[(i,v0,v1) for i in range(3000)],chunksize=30))
+    # chaque episode cherche parmi ses propres parties : jamais deux fois la meme
+    ep=json.load(open('episodes.json')).get(cle,{}); dec=ep.get('graine',0)
+    with Pool(4) as p: b=max(p.map(note,[(dec*3000+i,v0,v1) for i in range(3000)],chunksize=30))
     P,N,ev,m,fin,it=jeu(b[1],70*FPS,v0,v1); print(cle,b,'fin',fin/FPS,'elimines',np.round(m/FPS,1),'cases',len(ev),'objets',[(BONUS[int(z[2])],int(z[5])) for z in it]); P.astype(np.float32).tofile(f'data/{cle}.bin')
-    json.dump(dict(type='couleurs',n=len(P),nx=NX,ny=NY,m=P.shape[1],R=R,deb=DEB,ev=ev.tolist(),part=N.astype(int).tolist(),mort=m.tolist(),objets=it.tolist(),fin=fin,duree=len(P)/FPS),open(f'data/{cle}.json','w'))
+    json.dump(dict(type='couleurs',n=len(P),nx=NX,ny=NY,m=P.shape[1],R=R,deb=DEB,ev=ev.tolist(),part=N.astype(int).tolist(),mort=m.tolist(),objets=it.tolist(),fin=fin,duree=len(P)/FPS,victoires=ep.get('victoires')),open(f'data/{cle}.json','w'))
 if __name__=='__main__': note((0,7.,13.)); main(sys.argv[1])
