@@ -46,6 +46,24 @@ def main(nom):
             for k in range(3): add(t0+T-1.2+k*.4,note(784,.12,18),.25)
             [add(t0+T+k*.08,note(deg(q,392+20*i),1.2,4),.3) for k,q in enumerate((0,2,3,5))]; add(t0+T,tamb(52,.5),.6); ts=t0+T+D['rev']; add(ts,tamb(62,.35),.6); add(ts,souffle(1.5,g),.75); [add(ts+.1+z,clic(g),.16*(1-z/1.5),g.uniform(-.9,.9)) for z in g.uniform(0,1.5,170)]; [add(ts+z*.09,blop(420-z*20,.14),.2,g.uniform(-.6,.6)) for z in range(14)]
         [add(D['fin']+.25+i*.16,note(deg(z,392),1.2,4),.3) for i,z in enumerate((7,5,3,2))]; add(D['fin']+1,note(784,1.3,3),.35)
+    if ty=='evasion':
+        # chaque rebond joue la note suivante de "Dans l'antre du roi de la montagne" (Grieg, domaine public)
+        A=[0,2,3,5,7,3,7,6,2,6,5,1,5,0,2,3,5,7,3,7,12,10,7,3,7,10]; k=0; av=-1; rythme(.1,D['T'] if D['lib']<0 else D['lib'],.42,.17,.55)
+        for f,h in enumerate(D['hits']):
+            t=f/30
+            if h>=1 and (D['lib']<0 or t<=D['lib']+.05):
+                fr=246.9*2**(A[k%26]/12)*(1 if (k//26)%2==0 else 2); add(t,marimba(fr),.6); add(t,note(fr,.5,8),.3); add(t,note(fr/2,.4,9),.15); k+=1
+            if h>1: add(t,souffle(.4,g),.6); add(t,tamb(56,.4),.8); [add(t+g.uniform(0,.35),note(g.uniform(1400,3200),.2,20),.07,g.uniform(-.8,.8)) for _ in range(14)]
+        for i in range(10):
+            z=D['T']-i
+            if D['lib']<0 or z<D['lib']: add(z,note(988,.09,30),.2)
+        if D['lib']>=0: [add(D['lib']+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7,8))]
+    if ty=='couleurs':
+        der=-1; ec=sorted(z for z in D['mort'] if z>=0); t1=1.5
+        for z in ec: rythme(t1,z/30,.31,.2,.8); t1=z/30+.6; add(z/30,tamb(42,.9),1.1); add(z/30,souffle(.7,g),1.); [add(z/30-3+i,note(784+110*i,.12,18),.3) for i in range(3)]
+        for f,X,Y,k in D['ev']:
+            if g.random()<.42: add(f/30+g.uniform(0,.033),marimba(deg(int(Y*13/D['ny']),(262,294,330,349)[k])),.11,(X/D['nx']-.5)*1.6)
+        [add(D['fin']/30+.3+i*.1,note(deg(z,392),1.5,3),.36) for i,z in enumerate((0,2,3,5,7,8))]
     if ty=='labo':
         MM=D['manches']
         for k,m in enumerate(MM):
