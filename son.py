@@ -59,10 +59,19 @@ def main(nom):
             if D['lib']<0 or z<D['lib']: add(z,note(988,.09,30),.2)
         if D['lib']>=0: [add(D['lib']+i*.1,note(deg(z,392),1.5,3),.34) for i,z in enumerate((0,2,3,5,7,8))]
     if ty=='couleurs':
-        der=-1; ec=sorted(z for z in D['mort'] if z>=0); t1=1.5
+        der=-1; ec=sorted(z for z in D['mort'] if z>=0); t1=D['deb']
         for z in ec: rythme(t1,z/30,.31,.2,.8); t1=z/30+.6; add(z/30,tamb(42,.9),1.1); add(z/30,souffle(.7,g),1.); [add(z/30-3+i,note(784+110*i,.12,18),.3) for i in range(3)]
         for f,X,Y,k in D['ev']:
-            if g.random()<.42: add(f/30+g.uniform(0,.033),marimba(deg(int(Y*13/D['ny']),(262,294,330,349)[k])),.11,(X/D['nx']-.5)*1.6)
+            if k>3: continue
+            if g.random()<.75: add(f/30+g.uniform(0,.033),marimba(deg(int(Y*13/D['ny']),(262,294,330,349)[k])),.11,(X/D['nx']-.5)*1.6)
+        for x,y,ty_,pris,f,k in D['objets']:
+            add(f/30,note(1319,.25,14),.14)
+            if pris<0: continue
+            t=pris/30; z_=int(ty_)
+            if z_ in(0,2): [add(t+i*.06,note(deg(z,523),.3,9),.24) for i,z in enumerate((0,2,4,5))]
+            if z_==1: add(t,tamb(46,.8),1.1); add(t,souffle(.5,g),.8)
+            if z_==3: [add(t+i*.05,note(2400-i*170,.3,10),.12) for i in range(6)]
+            if z_==4: [add(t+i*.12,note(z,.35,7),.24) for i,z in enumerate((330,294,247))]
         [add(D['fin']/30+.3+i*.1,note(deg(z,392),1.5,3),.36) for i,z in enumerate((0,2,3,5,7,8))]
     if ty=='labo':
         MM=D['manches']
